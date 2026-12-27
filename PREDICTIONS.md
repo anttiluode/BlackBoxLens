@@ -47,3 +47,15 @@ are not Gaussian, and the regressor h_{l,p} is correlated with its neighbours h_
 - The gap 1 - agreement(W, J), against the J split-half ceiling, by depth.
 - Its relation to the excess kurtosis of h_l (28 points, confounded with depth: read as description only).
 - Scale: median |u W| / |u J| per layer (Stein predicts 1).
+
+## Addendum (before the full run; written while the pilot ran, after Gemini's review)
+
+- **Ridge floor (trap B).** For each layer, the same ridge (same alpha) is applied to a perfectly linear target
+  y = J_l h_l, analytically: W_syn = J_l S (S + lambda I)^{-1}. agreement(W_syn, J) is the ridge-bias ceiling.
+  Only the part of 1 - agreement(W, J) above 1 - agreement(W_syn, J) is read as nonlinearity / non-Gaussianity.
+  Predictions P1-P4 are unchanged.
+- **Neighbour leakage (trap A).** The target is the tau-summed suffix sum, matching J's definition, so no
+  per-lag comparison is made in this run. But h_{l,p} correlates with h_{l,p-1}, which also drives Y, so W_l
+  absorbs part of the neighbours' effect. If agreement is poor in early layers, that is the first suspect; the
+  follow-up would be a joint regression on (h_{l,p}, h_{l,p-1}). Not run here.
+- **No Hessian (trap C).** Second-order terms are out of scope for this repo.
