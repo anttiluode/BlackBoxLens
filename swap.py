@@ -151,7 +151,11 @@ PAPER_ARMS = [("U", [20]), ("U", [28]), ("W", [20]), ("W", [28]),
 class PinvSwap:
     """Lens-coordinate swap as in the J-lens paper (sec. 2.5): V = [v_s v_t], c = pinv(V) h,
     h <- h + a V(sigma(c) - c), sigma exchanging the two coordinates; every position, every layer of the arm
-    (clamped over the range). Raw vectors (no centring, no normalising), as the paper uses raw J-lens rows."""
+    (clamped over the range). Raw vectors (no centring, no normalising), as the paper uses raw J-lens rows.
+    CAVEAT (found in review after the run): over a layer range each layer reads the already-swapped state and swaps
+    it again. In the [v_s, v_t] plane the difference c_s - c_t becomes (1 - 2a)(c_s - c_t) per layer, so at a = 1
+    consecutive layers undo each other and at a >= 2 they amplify. The clamped arms therefore did not test the
+    paper's clamping; a fair clamp would hold the target coordinates fixed from the clean pass."""
     def __init__(self, model, layers):
         self.cfg = {}
         self.hs = [parts(model)[1][l - 1].register_forward_hook(lambda m, i, o, l=l: self.hook(l, o)) for l in layers]

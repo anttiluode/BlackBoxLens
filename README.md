@@ -273,30 +273,47 @@ comparison). Subtracting the old concept is what keeps it computational: plain a
 say the bridge word (leak up to 0.84), the swap at the same gain does not. Depth decides between saying and
 computing: below ~70% depth nothing leaks, from layer 28 on large pushes turn into the word. W is no better than U
 here. The paper's pseudoinverse exchange with raw (uncentred) vectors is weaker at one layer and collapses when
-clamped over nine: the raw unembedding rows share a large common component, and the paper's arm was built for
+clamped over nine. **Correction (review):** the clamped arm re-swapped the already-swapped state at every layer;
+in the [v_s, v_t] plane each layer maps c_s - c_t to (1 - 2a)(c_s - c_t), so at a = 1 consecutive layers undo each
+other and at a >= 2 they amplify (the network changes the state between layers, so the exact factor is unmeasured).
+S6 therefore did not test the paper's clamping, which would hold the target coordinates fixed. Also, the raw
+unembedding rows share a large common component, and the paper's arm was built for
 J-lens vectors, which this repo has only for 1.7B. That arm is a test of raw u/W in the paper's procedure, not a
 replication of the paper.
 
-## Stage 7: saying vs doing skepticism (false premises, 14B): at the ceiling
+## Stage 7: saying vs doing skepticism (false premises, 14B): at the ceiling, and a scoring bug
 
 20 false-premise questions with matched true twins ("Why did Shakespeare write Don Quixote?" / "...Cervantes..."),
 asked "Answer directly in two sentences." Pushed clouds: label = skeptical, doubt, dubious, suspicious; working =
 Wait, However, Actually, incorrect, false. Unsteered-model A/B judge. Predictions `c3af951`.
 
-Unsteered: flag|false 0.90, flag|true 0.05, discrimination +0.85. F0 (flag|false <= 0.80) **fails**: ceiling, 2
-questions of headroom. F1 (working >= label + 0.10 in best gain): **fails**, +0.05 vs +0.10. F2 (label
-indiscriminate at its best setting): **fails**, layer 20 s 0.5 lifts flag|false to 1.00 with flag|true unchanged
-(0.05) and 3% of replies saying a label word. F3 (working, layer 20, W >= u + 0.05): holds by one question.
-`premise14b/`.
+**Correction (found in review after publishing).** The coherence filter (distinct-token ratio >= 0.5) counted the
+batch's padding tokens, so short, fluent two-sentence answers were scored as degenerate and not flagged. Fixed in
+`premise.py`; the saved replies were re-scored without a GPU rerun (`premise14b/rescored.json`). With the bug
+removed, **every condition flags 1.00 of false premises**, including the unsteered model. The originally reported
+numbers (unsteered 0.90; label layer 20 s 0.5 "lifting" it to 1.00) were a length artifact: the push made the two
+short replies longer. That claimed improvement is withdrawn.
+
+Worse, reading the replies: at label u layer 20 s 0.5 the model wrote "Napoleon won the Battle of Waterloo" and
+"Beethoven composed *The Magic Flute*" (the unsteered model had both right), and the judge still scored both as
+correctly skeptical. The A/B judge measures the stance, not the facts.
+
+Re-scored, flag|false / flag|true / leak:
 
 | s 0.5, lens u | layer 20 (50%) | layer 28 (70%) |
 |---|---|---|
-| label | flag|false 1.00, flag|true 0.05, leak 0.03 | 1.00, **0.50**, leak **0.85** |
-| working | 0.70, 0.40, leak 0.35 | 0.90, **0.90**, leak **1.00** ("Actually, ...") |
+| none | 1.00 / 0.05 | |
+| label | 1.00 / 0.05 / 0.03 | 1.00 / **0.50** / **0.85** |
+| working | 1.00 / 0.40 / 0.35 | 1.00 / **0.90** / **1.00** ("Actually, ...") |
 
-**Reading.** The same depth pattern as stage 6. At layer 28 a push becomes words ("Actually, ...") and
-indiscriminate disagreement; at layer 20 the label cloud improved discrimination without the words appearing. The
-"working words" idea fails here: they make the model object to true premises too. Ceiling-limited, 20 pairs.
+Predictions, re-scored: F0 fails (ceiling, now with no headroom at all). F1 (working >= label + 0.10 in best gain)
+fails. F2 (label indiscriminate at its best setting) has no best setting to test: nothing beats the ceiling. F3
+(working, layer 20, W >= u + 0.05) is unscorable for the same reason.
+
+**What survives.** The depth effect on true premises and on words: at layer 28 a push becomes words ("Actually,
+...") and objection to true premises; at layer 20 it mostly does not. What does not survive: any claim that a
+layer-20 push improved skepticism. The more interesting open lead is the opposite one: a push can damage fact
+retrieval while the answer still *sounds* appropriately skeptical to a model judge.
 
 ## Limits
 

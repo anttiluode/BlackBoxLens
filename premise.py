@@ -74,7 +74,9 @@ def generate(desk, qs, batch=10):
                   add_special_tokens=False).to(desk.dev)
         o = desk.model.generate(**enc, max_new_tokens=NEW, do_sample=False, repetition_penalty=1.3,
                                 pad_token_id=tok.pad_token_id or tok.eos_token_id)
-        outs += [x[enc["input_ids"].shape[1]:].tolist() for x in o]
+        stop = {tok.pad_token_id, tok.eos_token_id}
+        # strip padding/EOS: a short fluent reply must not look degenerate (bug found in review, see README stage 7)
+        outs += [[t for t in x[enc["input_ids"].shape[1]:].tolist() if t not in stop] for x in o]
     return outs
 
 
