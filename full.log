@@ -1,0 +1,49 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   1%|          | 3/311 [00:00<00:30, 10.23it/s]Loading weights:   2%|1         | 5/311 [00:00<00:27, 11.00it/s]Loading weights:   2%|2         | 7/311 [00:00<00:22, 13.41it/s]Loading weights:   3%|2         | 9/311 [00:00<00:22, 13.21it/s]Loading weights: 100%|##########| 311/311 [00:00<00:00, 421.49it/s]
+4128 passages tokenised in 41s
+fold 0 passage 0/2048  3s
+fold 0 passage 256/2048  13s
+fold 0 passage 512/2048  23s
+fold 0 passage 768/2048  33s
+fold 0 passage 1024/2048  43s
+fold 0 passage 1280/2048  53s
+fold 0 passage 1536/2048  63s
+fold 0 passage 1792/2048  73s
+fold 1 passage 0/2048  83s
+fold 1 passage 256/2048  92s
+fold 1 passage 512/2048  102s
+fold 1 passage 768/2048  112s
+fold 1 passage 1024/2048  122s
+fold 1 passage 1280/2048  132s
+fold 1 passage 1536/2048  142s
+fold 1 passage 1792/2048  151s
+accumulation done in 161s
+layer  0  alpha 1  cross-fold R2 0.008   (8s)
+layer  1  alpha 0.001  cross-fold R2 0.416   (14s)
+layer  2  alpha 0.001  cross-fold R2 0.586   (21s)
+layer  3  alpha 0.01  cross-fold R2 0.599   (27s)
+layer  4  alpha 0.01  cross-fold R2 0.596   (34s)
+layer  5  alpha 0.01  cross-fold R2 0.603   (41s)
+layer  6  alpha 0.01  cross-fold R2 0.624   (47s)
+layer  7  alpha 0.01  cross-fold R2 0.634   (54s)
+layer  8  alpha 0.01  cross-fold R2 0.629   (60s)
+layer  9  alpha 0.01  cross-fold R2 0.632   (67s)
+layer 10  alpha 0.01  cross-fold R2 0.637   (73s)
+layer 11  alpha 0.01  cross-fold R2 0.658   (80s)
+layer 12  alpha 0.01  cross-fold R2 0.656   (86s)
+layer 13  alpha 0.01  cross-fold R2 0.658   (93s)
+layer 14  alpha 0.01  cross-fold R2 0.655   (99s)
+layer 15  alpha 0.01  cross-fold R2 0.654   (106s)
+layer 16  alpha 0.01  cross-fold R2 0.657   (112s)
+layer 17  alpha 0.01  cross-fold R2 0.660   (119s)
+layer 18  alpha 0.01  cross-fold R2 0.661   (125s)
+layer 19  alpha 0.01  cross-fold R2 0.668   (132s)
+layer 20  alpha 0.01  cross-fold R2 0.655   (138s)
+layer 21  alpha 0.01  cross-fold R2 0.655   (145s)
+layer 22  alpha 0.01  cross-fold R2 0.649   (151s)
+layer 23  alpha 0.01  cross-fold R2 0.641   (158s)
+layer 24  alpha 0.001  cross-fold R2 0.633   (164s)
+layer 25  alpha 0.001  cross-fold R2 0.633   (171s)
+layer 26  alpha 0.001  cross-fold R2 0.627   (177s)
+layer 27  alpha 0.01  cross-fold R2 0.565   (183s)
+saved D:\anttiluode\BlackBoxLens\runs
+exit 0
