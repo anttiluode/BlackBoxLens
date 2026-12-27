@@ -203,7 +203,10 @@ no gradient, in the layers where identification works.
   (`69f5536`), but its design is a response to stage-1 data.
 - The ridge floor in stage 2 spreads the bin 2-4 truth evenly over lags 2, 3, 4, an approximation.
 - No second-order (Hessian) terms.
-- Steering: one model, two layers, greedy decoding, a model-judged topic score. Haufe with a whitened or
+- Steering with the plain unembedding vector u (the logit lens, zero cost) was not measured. At layer 20 cos(u, uJ)
+  is already 0.49 against W's 0.64, so part of W's score there may come from the residual wire; at layer 14
+  (0.13 vs 0.43) less so. This is the first baseline to add.
+- Steering: one model, two layers, 24 words, greedy decoding, a model-judged topic score. Haufe with a whitened or
   outlier-trimmed Sigma was not tried.
 - Not done: identification with controlled excitation (shuffled or random input tokens, scored against Jacobians
   measured on those same inputs), which is the direct test of whether the weak lag-1 recovery is input
