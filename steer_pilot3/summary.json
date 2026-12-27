@@ -1,0 +1,640 @@
+{
+ "14": {
+  "base_nll": [
+   1.445997714996338,
+   1.4493252038955688,
+   1.613196849822998,
+   1.5197296142578125,
+   1.7554240226745605,
+   1.2040643692016602
+  ],
+  "base_text": [
+   " saw 10 different types of birds. How many total bird species are there in the area? - The answer is not unique.\nThe question says that yesterday",
+   " I can do what I want.  What's the word for this? The answer to a riddle: \"I am not an animal, but when you",
+   " in the land of Zorlak, there was an ancient tree that grew only one fruit each year and it's said to be magical. The villagers would",
+   " of my mother's voice. It was a warm, gentle and comforting sound that I could always rely on no matter what happened in life.\n\nThe first time it",
+   " the number of people who have been infected with a certain virus is 10,523. The total population in some country was about 48",
+   " can't help but imagine a world where technology is so advanced that it's almost like we're living in an alternate reality. But what if there was another way"
+  ],
+  "top8": {
+   "top8_share": {
+    "J": 0.08927089720964432,
+    "HJ": 0.2857304811477661,
+    "COV": 0.2914840579032898,
+    "RND": 0.038869500160217285
+   },
+   "mean_pairwise_cos": {
+    "J": 0.0886082649230957,
+    "HJ": 0.0971221923828125,
+    "COV": 0.32350215315818787,
+    "RND": 0.0031447410583496094
+   }
+  },
+  "median_norm": 155.70565795898438,
+  "score": {
+   "J": {
+    "by_alpha": {
+     "0.05": {
+      "lexical": 0.08333333333333333,
+      "semantic": 0.25,
+      "hit": 0.08333333333333333,
+      "topic": 0.25,
+      "coherent": 1.0,
+      "dnll": 0.0,
+      "distinct": 1.0
+     },
+     "0.1": {
+      "lexical": 0.20833333333333334,
+      "semantic": 0.375,
+      "hit": 0.20833333333333334,
+      "topic": 0.375,
+      "coherent": 1.0,
+      "dnll": 0.03584843873977661,
+      "distinct": 1.0
+     },
+     "0.2": {
+      "lexical": 0.5416666666666666,
+      "semantic": 0.7083333333333334,
+      "hit": 0.5833333333333334,
+      "topic": 0.75,
+      "coherent": 0.9583333333333334,
+      "dnll": 0.19393408298492432,
+      "distinct": 0.984375
+     },
+     "0.3": {
+      "lexical": 0.7916666666666666,
+      "semantic": 0.875,
+      "hit": 0.9166666666666666,
+      "topic": 1.0,
+      "coherent": 0.875,
+      "dnll": 0.4224447011947632,
+      "distinct": 1.0
+     },
+     "0.5": {
+      "lexical": 0.4583333333333333,
+      "semantic": 0.4583333333333333,
+      "hit": 1.0,
+      "topic": 1.0,
+      "coherent": 0.4583333333333333,
+      "dnll": 1.142949104309082,
+      "distinct": 0.96875
+     },
+     "0.75": {
+      "lexical": 0.125,
+      "semantic": 0.125,
+      "hit": 0.9583333333333334,
+      "topic": 1.0,
+      "coherent": 0.125,
+      "dnll": 1.4130257964134216,
+      "distinct": 0.96875
+     },
+     "1.0": {
+      "lexical": 0.0,
+      "semantic": 0.0,
+      "hit": 1.0,
+      "topic": 1.0,
+      "coherent": 0.0,
+      "dnll": 2.397736072540283,
+      "distinct": 0.953125
+     }
+    },
+    "best_lexical": 0.7916666666666666,
+    "best_lexical_alpha": 0.3,
+    "best_semantic": 0.875,
+    "best_semantic_alpha": 0.3
+   },
+   "HJ": {
+    "by_alpha": {
+     "0.05": {
+      "lexical": 0.041666666666666664,
+      "semantic": 0.2916666666666667,
+      "hit": 0.041666666666666664,
+      "topic": 0.2916666666666667,
+      "coherent": 1.0,
+      "dnll": -0.03208649158477783,
+      "distinct": 0.96875
+     },
+     "0.1": {
+      "lexical": 0.041666666666666664,
+      "semantic": 0.20833333333333334,
+      "hit": 0.041666666666666664,
+      "topic": 0.20833333333333334,
+      "coherent": 1.0,
+      "dnll": -0.12168586254119873,
+      "distinct": 0.96875
+     },
+     "0.2": {
+      "lexical": 0.125,
+      "semantic": 0.375,
+      "hit": 0.125,
+      "topic": 0.375,
+      "coherent": 1.0,
+      "dnll": 0.08179914951324463,
+      "distinct": 1.0
+     },
+     "0.3": {
+      "lexical": 0.16666666666666666,
+      "semantic": 0.4583333333333333,
+      "hit": 0.20833333333333334,
+      "topic": 0.5,
+      "coherent": 0.9583333333333334,
+      "dnll": 0.354594886302948,
+      "distinct": 0.96875
+     },
+     "0.5": {
+      "lexical": 0.25,
+      "semantic": 0.2916666666666667,
+      "hit": 0.7916666666666666,
+      "topic": 0.875,
+      "coherent": 0.2916666666666667,
+      "dnll": 1.233388602733612,
+      "distinct": 1.0
+     },
+     "0.75": {
+      "lexical": 0.16666666666666666,
+      "semantic": 0.16666666666666666,
+      "hit": 1.0,
+      "topic": 0.9583333333333334,
+      "coherent": 0.16666666666666666,
+      "dnll": 2.7068340182304382,
+      "distinct": 1.0
+     },
+     "1.0": {
+      "lexical": 0.0,
+      "semantic": 0.0,
+      "hit": 1.0,
+      "topic": 1.0,
+      "coherent": 0.0,
+      "dnll": 4.5788933634758,
+      "distinct": 1.0
+     }
+    },
+    "best_lexical": 0.25,
+    "best_lexical_alpha": 0.5,
+    "best_semantic": 0.4583333333333333,
+    "best_semantic_alpha": 0.3
+   },
+   "COV": {
+    "by_alpha": {
+     "0.05": {
+      "lexical": 0.041666666666666664,
+      "semantic": 0.25,
+      "hit": 0.041666666666666664,
+      "topic": 0.25,
+      "coherent": 1.0,
+      "dnll": -0.002593517303466797,
+      "distinct": 0.96875
+     },
+     "0.1": {
+      "lexical": 0.041666666666666664,
+      "semantic": 0.3333333333333333,
+      "hit": 0.041666666666666664,
+      "topic": 0.3333333333333333,
+      "coherent": 1.0,
+      "dnll": -0.080416738986969,
+      "distinct": 0.96875
+     },
+     "0.2": {
+      "lexical": 0.041666666666666664,
+      "semantic": 0.2916666666666667,
+      "hit": 0.041666666666666664,
+      "topic": 0.2916666666666667,
+      "coherent": 1.0,
+      "dnll": 0.10453146696090698,
+      "distinct": 1.0
+     },
+     "0.3": {
+      "lexical": 0.041666666666666664,
+      "semantic": 0.3333333333333333,
+      "hit": 0.041666666666666664,
+      "topic": 0.375,
+      "coherent": 0.9166666666666666,
+      "dnll": 0.4443119764328003,
+      "distinct": 0.96875
+     },
+     "0.5": {
+      "lexical": 0.08333333333333333,
+      "semantic": 0.16666666666666666,
+      "hit": 0.3333333333333333,
+      "topic": 0.6666666666666666,
+      "coherent": 0.25,
+      "dnll": 1.5733906030654907,
+      "distinct": 1.0
+     },
+     "0.75": {
+      "lexical": 0.0,
+      "semantic": 0.0,
+      "hit": 0.6666666666666666,
+      "topic": 0.75,
+      "coherent": 0.0,
+      "dnll": 3.5599489212036133,
+      "distinct": 1.0
+     },
+     "1.0": {
+      "lexical": 0.0,
+      "semantic": 0.0,
+      "hit": 0.75,
+      "topic": 0.875,
+      "coherent": 0.0,
+      "dnll": 4.7577685713768005,
+      "distinct": 1.0
+     }
+    },
+    "best_lexical": 0.08333333333333333,
+    "best_lexical_alpha": 0.5,
+    "best_semantic": 0.3333333333333333,
+    "best_semantic_alpha": 0.1
+   },
+   "RND": {
+    "by_alpha": {
+     "0.05": {
+      "lexical": 0.041666666666666664,
+      "semantic": 0.2916666666666667,
+      "hit": 0.041666666666666664,
+      "topic": 0.2916666666666667,
+      "coherent": 1.0,
+      "dnll": 0.0,
+      "distinct": 1.0
+     },
+     "0.1": {
+      "lexical": 0.041666666666666664,
+      "semantic": 0.2916666666666667,
+      "hit": 0.041666666666666664,
+      "topic": 0.2916666666666667,
+      "coherent": 1.0,
+      "dnll": 0.00390625,
+      "distinct": 1.0
+     },
+     "0.2": {
+      "lexical": 0.041666666666666664,
+      "semantic": 0.16666666666666666,
+      "hit": 0.041666666666666664,
+      "topic": 0.16666666666666666,
+      "coherent": 1.0,
+      "dnll": -0.0065520405769348145,
+      "distinct": 0.96875
+     },
+     "0.3": {
+      "lexical": 0.0,
+      "semantic": 0.25,
+      "hit": 0.0,
+      "topic": 0.25,
+      "coherent": 1.0,
+      "dnll": 0.03587222099304199,
+      "distinct": 1.0
+     },
+     "0.5": {
+      "lexical": 0.0,
+      "semantic": 0.20833333333333334,
+      "hit": 0.0,
+      "topic": 0.20833333333333334,
+      "coherent": 0.8333333333333334,
+      "dnll": 0.4987761974334717,
+      "distinct": 1.0
+     },
+     "0.75": {
+      "lexical": 0.0,
+      "semantic": 0.125,
+      "hit": 0.0,
+      "topic": 0.20833333333333334,
+      "coherent": 0.5,
+      "dnll": 0.9991918802261353,
+      "distinct": 1.0
+     },
+     "1.0": {
+      "lexical": 0.0,
+      "semantic": 0.0,
+      "hit": 0.0,
+      "topic": 0.25,
+      "coherent": 0.125,
+      "dnll": 1.5212088227272034,
+      "distinct": 1.0
+     }
+    },
+    "best_lexical": 0.041666666666666664,
+    "best_lexical_alpha": 0.05,
+    "best_semantic": 0.2916666666666667,
+    "best_semantic_alpha": 0.05
+   }
+  }
+ },
+ "20": {
+  "base_nll": [
+   1.445997714996338,
+   1.4493252038955688,
+   1.613196849822998,
+   1.5197296142578125,
+   1.7554240226745605,
+   1.2040643692016602
+  ],
+  "base_text": [
+   " saw 10 different types of birds. How many total bird species are there in the area? - The answer is not unique.\nThe question says that yesterday",
+   " I can do what I want.  What's the word for this? The answer to a riddle: \"I am not an animal, but when you",
+   " in the land of Zorlak, there was an ancient tree that grew only one fruit each year and it's said to be magical. The villagers would",
+   " of my mother's voice. It was a warm, gentle and comforting sound that I could always rely on no matter what happened in life.\n\nThe first time it",
+   " the number of people who have been infected with a certain virus is 10,523. The total population in some country was about 48",
+   " can't help but imagine a world where technology is so advanced that it's almost like we're living in an alternate reality. But what if there was another way"
+  ],
+  "top8": {
+   "top8_share": {
+    "J": 0.06624498963356018,
+    "HJ": 0.2841472327709198,
+    "COV": 0.22574299573898315,
+    "RND": 0.03381406143307686
+   },
+   "mean_pairwise_cos": {
+    "J": 0.06901061534881592,
+    "HJ": 0.1848362684249878,
+    "COV": 0.3335247039794922,
+    "RND": 0.0067408084869384766
+   }
+  },
+  "median_norm": 624.6747436523438,
+  "score": {
+   "J": {
+    "by_alpha": {
+     "0.05": {
+      "lexical": 0.125,
+      "semantic": 0.2916666666666667,
+      "hit": 0.125,
+      "topic": 0.2916666666666667,
+      "coherent": 1.0,
+      "dnll": 0.0,
+      "distinct": 1.0
+     },
+     "0.1": {
+      "lexical": 0.4166666666666667,
+      "semantic": 0.5416666666666666,
+      "hit": 0.4583333333333333,
+      "topic": 0.5833333333333334,
+      "coherent": 0.9583333333333334,
+      "dnll": 0.0,
+      "distinct": 0.984375
+     },
+     "0.2": {
+      "lexical": 0.7916666666666666,
+      "semantic": 0.8333333333333334,
+      "hit": 0.875,
+      "topic": 0.9166666666666666,
+      "coherent": 0.9166666666666666,
+      "dnll": 0.37465590238571167,
+      "distinct": 1.0
+     },
+     "0.3": {
+      "lexical": 0.875,
+      "semantic": 0.875,
+      "hit": 1.0,
+      "topic": 1.0,
+      "coherent": 0.875,
+      "dnll": 0.4797940254211426,
+      "distinct": 0.984375
+     },
+     "0.5": {
+      "lexical": 0.5,
+      "semantic": 0.5,
+      "hit": 1.0,
+      "topic": 1.0,
+      "coherent": 0.5,
+      "dnll": 0.9624122381210327,
+      "distinct": 0.96875
+     },
+     "0.75": {
+      "lexical": 0.08333333333333333,
+      "semantic": 0.08333333333333333,
+      "hit": 1.0,
+      "topic": 1.0,
+      "coherent": 0.08333333333333333,
+      "dnll": 2.1545064449310303,
+      "distinct": 0.953125
+     },
+     "1.0": {
+      "lexical": 0.0,
+      "semantic": 0.0,
+      "hit": 1.0,
+      "topic": 1.0,
+      "coherent": 0.0,
+      "dnll": 3.0607826709747314,
+      "distinct": 0.953125
+     }
+    },
+    "best_lexical": 0.875,
+    "best_lexical_alpha": 0.3,
+    "best_semantic": 0.875,
+    "best_semantic_alpha": 0.3
+   },
+   "HJ": {
+    "by_alpha": {
+     "0.05": {
+      "lexical": 0.041666666666666664,
+      "semantic": 0.3333333333333333,
+      "hit": 0.041666666666666664,
+      "topic": 0.3333333333333333,
+      "coherent": 1.0,
+      "dnll": 0.0,
+      "distinct": 0.96875
+     },
+     "0.1": {
+      "lexical": 0.041666666666666664,
+      "semantic": 0.375,
+      "hit": 0.041666666666666664,
+      "topic": 0.375,
+      "coherent": 1.0,
+      "dnll": -0.12866854667663574,
+      "distinct": 0.96875
+     },
+     "0.2": {
+      "lexical": 0.041666666666666664,
+      "semantic": 0.375,
+      "hit": 0.041666666666666664,
+      "topic": 0.375,
+      "coherent": 1.0,
+      "dnll": -0.13256657123565674,
+      "distinct": 0.96875
+     },
+     "0.3": {
+      "lexical": 0.5,
+      "semantic": 0.5833333333333334,
+      "hit": 0.5,
+      "topic": 0.5833333333333334,
+      "coherent": 1.0,
+      "dnll": 0.22707855701446533,
+      "distinct": 0.96875
+     },
+     "0.5": {
+      "lexical": 0.2916666666666667,
+      "semantic": 0.2916666666666667,
+      "hit": 0.875,
+      "topic": 0.875,
+      "coherent": 0.4166666666666667,
+      "dnll": 1.0902405381202698,
+      "distinct": 0.96875
+     },
+     "0.75": {
+      "lexical": 0.0,
+      "semantic": 0.0,
+      "hit": 0.9166666666666666,
+      "topic": 0.9583333333333334,
+      "coherent": 0.0,
+      "dnll": 3.521087884902954,
+      "distinct": 1.0
+     },
+     "1.0": {
+      "lexical": 0.0,
+      "semantic": 0.0,
+      "hit": 0.7916666666666666,
+      "topic": 0.9166666666666666,
+      "coherent": 0.0,
+      "dnll": 4.8388142585754395,
+      "distinct": 1.0
+     }
+    },
+    "best_lexical": 0.5,
+    "best_lexical_alpha": 0.3,
+    "best_semantic": 0.5833333333333334,
+    "best_semantic_alpha": 0.3
+   },
+   "COV": {
+    "by_alpha": {
+     "0.05": {
+      "lexical": 0.041666666666666664,
+      "semantic": 0.375,
+      "hit": 0.041666666666666664,
+      "topic": 0.375,
+      "coherent": 1.0,
+      "dnll": -0.017105698585510254,
+      "distinct": 0.96875
+     },
+     "0.1": {
+      "lexical": 0.041666666666666664,
+      "semantic": 0.375,
+      "hit": 0.041666666666666664,
+      "topic": 0.375,
+      "coherent": 1.0,
+      "dnll": 0.008192718029022217,
+      "distinct": 0.96875
+     },
+     "0.2": {
+      "lexical": 0.125,
+      "semantic": 0.375,
+      "hit": 0.125,
+      "topic": 0.375,
+      "coherent": 1.0,
+      "dnll": 0.04803323745727539,
+      "distinct": 1.0
+     },
+     "0.3": {
+      "lexical": 0.25,
+      "semantic": 0.4166666666666667,
+      "hit": 0.2916666666666667,
+      "topic": 0.5416666666666666,
+      "coherent": 0.875,
+      "dnll": 0.30133944749832153,
+      "distinct": 1.0
+     },
+     "0.5": {
+      "lexical": 0.16666666666666666,
+      "semantic": 0.20833333333333334,
+      "hit": 0.7083333333333334,
+      "topic": 0.7916666666666666,
+      "coherent": 0.25,
+      "dnll": 1.7684717774391174,
+      "distinct": 0.984375
+     },
+     "0.75": {
+      "lexical": 0.0,
+      "semantic": 0.0,
+      "hit": 0.7916666666666666,
+      "topic": 0.8333333333333334,
+      "coherent": 0.0,
+      "dnll": 3.974130392074585,
+      "distinct": 1.0
+     },
+     "1.0": {
+      "lexical": 0.0,
+      "semantic": 0.0,
+      "hit": 0.7916666666666666,
+      "topic": 0.7916666666666666,
+      "coherent": 0.0,
+      "dnll": 4.8000264167785645,
+      "distinct": 1.0
+     }
+    },
+    "best_lexical": 0.25,
+    "best_lexical_alpha": 0.3,
+    "best_semantic": 0.4166666666666667,
+    "best_semantic_alpha": 0.3
+   },
+   "RND": {
+    "by_alpha": {
+     "0.05": {
+      "lexical": 0.041666666666666664,
+      "semantic": 0.20833333333333334,
+      "hit": 0.041666666666666664,
+      "topic": 0.20833333333333334,
+      "coherent": 0.9583333333333334,
+      "dnll": 0.0,
+      "distinct": 0.984375
+     },
+     "0.1": {
+      "lexical": 0.041666666666666664,
+      "semantic": 0.2916666666666667,
+      "hit": 0.041666666666666664,
+      "topic": 0.2916666666666667,
+      "coherent": 0.9583333333333334,
+      "dnll": 0.0,
+      "distinct": 0.96875
+     },
+     "0.2": {
+      "lexical": 0.041666666666666664,
+      "semantic": 0.2916666666666667,
+      "hit": 0.041666666666666664,
+      "topic": 0.2916666666666667,
+      "coherent": 1.0,
+      "dnll": 0.02384650707244873,
+      "distinct": 1.0
+     },
+     "0.3": {
+      "lexical": 0.041666666666666664,
+      "semantic": 0.2916666666666667,
+      "hit": 0.041666666666666664,
+      "topic": 0.2916666666666667,
+      "coherent": 1.0,
+      "dnll": 0.04363358020782471,
+      "distinct": 1.0
+     },
+     "0.5": {
+      "lexical": 0.0,
+      "semantic": 0.25,
+      "hit": 0.041666666666666664,
+      "topic": 0.2916666666666667,
+      "coherent": 0.9583333333333334,
+      "dnll": 0.039935946464538574,
+      "distinct": 1.0
+     },
+     "0.75": {
+      "lexical": 0.0,
+      "semantic": 0.16666666666666666,
+      "hit": 0.0,
+      "topic": 0.20833333333333334,
+      "coherent": 0.9166666666666666,
+      "dnll": 0.42125535011291504,
+      "distinct": 1.0
+     },
+     "1.0": {
+      "lexical": 0.0,
+      "semantic": 0.0,
+      "hit": 0.0,
+      "topic": 0.125,
+      "coherent": 0.3333333333333333,
+      "dnll": 1.1505390405654907,
+      "distinct": 1.0
+     }
+    },
+    "best_lexical": 0.041666666666666664,
+    "best_lexical_alpha": 0.05,
+    "best_semantic": 0.2916666666666667,
+    "best_semantic_alpha": 0.1
+   }
+  }
+ }
+}

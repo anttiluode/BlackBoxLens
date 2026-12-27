@@ -1,0 +1,65 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   1%|1         | 4/311 [00:00<00:11, 26.07it/s]Loading weights:   2%|2         | 7/311 [00:00<00:16, 18.29it/s]Loading weights:   3%|2         | 9/311 [00:00<00:17, 17.25it/s]Loading weights:   4%|3         | 11/311 [00:00<00:16, 17.99it/s]Loading weights:   5%|4         | 15/311 [00:00<00:12, 23.89it/s]Loading weights:   6%|5         | 18/311 [00:00<00:14, 19.90it/s]Loading weights:  16%|#6        | 51/311 [00:01<00:02, 95.23it/s]Loading weights: 100%|##########| 311/311 [00:01<00:00, 308.18it/s]
+steer 2026-12-27 17:21 layers [14, 20] alphas [0.05, 0.1, 0.2, 0.3, 0.5, 0.75, 1.0] words 4
+layer 14: median |h| 155.7; top-8-coordinate share of |dir|^2: J 0.089, HJ 0.286, COV 0.291, RND 0.039; mean pairwise cos between words: J 0.089, HJ 0.097, COV 0.324, RND 0.003
+  baseline: distinct 1.00, hits for any test word 1
+  J   alpha 0.05  hit 0.08  dNLL +0.00  distinct 1.00  (4s)
+  J   alpha 0.1   hit 0.21  dNLL +0.04  distinct 1.00  (7s)
+  J   alpha 0.2   hit 0.58  dNLL +0.19  distinct 0.98  (11s)
+  J   alpha 0.3   hit 0.92  dNLL +0.42  distinct 1.00  (14s)
+  J   alpha 0.5   hit 1.00  dNLL +1.14  distinct 0.97  (18s)
+  J   alpha 0.75  hit 0.96  dNLL +1.41  distinct 0.97  (22s)
+  J   alpha 1     hit 1.00  dNLL +2.40  distinct 0.95  (26s)
+  HJ  alpha 0.05  hit 0.04  dNLL -0.03  distinct 0.97  (29s)
+  HJ  alpha 0.1   hit 0.04  dNLL -0.12  distinct 0.97  (33s)
+  HJ  alpha 0.2   hit 0.12  dNLL +0.08  distinct 1.00  (36s)
+  HJ  alpha 0.3   hit 0.21  dNLL +0.35  distinct 0.97  (39s)
+  HJ  alpha 0.5   hit 0.79  dNLL +1.23  distinct 1.00  (43s)
+  HJ  alpha 0.75  hit 1.00  dNLL +2.71  distinct 1.00  (46s)
+  HJ  alpha 1     hit 1.00  dNLL +4.58  distinct 1.00  (50s)
+  COV alpha 0.05  hit 0.04  dNLL -0.00  distinct 0.97  (53s)
+  COV alpha 0.1   hit 0.04  dNLL -0.08  distinct 0.97  (57s)
+  COV alpha 0.2   hit 0.04  dNLL +0.10  distinct 1.00  (60s)
+  COV alpha 0.3   hit 0.04  dNLL +0.44  distinct 0.97  (64s)
+  COV alpha 0.5   hit 0.33  dNLL +1.57  distinct 1.00  (67s)
+  COV alpha 0.75  hit 0.67  dNLL +3.56  distinct 1.00  (71s)
+  COV alpha 1     hit 0.75  dNLL +4.76  distinct 1.00  (75s)
+  RND alpha 0.05  hit 0.04  dNLL +0.00  distinct 1.00  (78s)
+  RND alpha 0.1   hit 0.04  dNLL +0.00  distinct 1.00  (82s)
+  RND alpha 0.2   hit 0.04  dNLL -0.01  distinct 0.97  (85s)
+  RND alpha 0.3   hit 0.00  dNLL +0.04  distinct 1.00  (88s)
+  RND alpha 0.5   hit 0.00  dNLL +0.50  distinct 1.00  (92s)
+  RND alpha 0.75  hit 0.00  dNLL +1.00  distinct 1.00  (95s)
+  RND alpha 1     hit 0.00  dNLL +1.52  distinct 1.00  (99s)
+layer 14 best success: J 0.792 (alpha 0.3), HJ 0.250 (alpha 0.5), COV 0.083 (alpha 0.5), RND 0.042 (alpha 0.05)
+layer 20: median |h| 624.7; top-8-coordinate share of |dir|^2: J 0.066, HJ 0.284, COV 0.226, RND 0.034; mean pairwise cos between words: J 0.069, HJ 0.185, COV 0.334, RND 0.007
+  baseline: distinct 1.00, hits for any test word 1
+  J   alpha 0.05  hit 0.12  dNLL +0.00  distinct 1.00  (3s)
+  J   alpha 0.1   hit 0.46  dNLL +0.00  distinct 0.98  (7s)
+  J   alpha 0.2   hit 0.88  dNLL +0.37  distinct 1.00  (11s)
+  J   alpha 0.3   hit 1.00  dNLL +0.48  distinct 0.98  (14s)
+  J   alpha 0.5   hit 1.00  dNLL +0.96  distinct 0.97  (18s)
+  J   alpha 0.75  hit 1.00  dNLL +2.15  distinct 0.95  (21s)
+  J   alpha 1     hit 1.00  dNLL +3.06  distinct 0.95  (25s)
+  HJ  alpha 0.05  hit 0.04  dNLL +0.00  distinct 0.97  (28s)
+  HJ  alpha 0.1   hit 0.04  dNLL -0.13  distinct 0.97  (31s)
+  HJ  alpha 0.2   hit 0.04  dNLL -0.13  distinct 0.97  (35s)
+  HJ  alpha 0.3   hit 0.50  dNLL +0.23  distinct 0.97  (39s)
+  HJ  alpha 0.5   hit 0.88  dNLL +1.09  distinct 0.97  (43s)
+  HJ  alpha 0.75  hit 0.92  dNLL +3.52  distinct 1.00  (46s)
+  HJ  alpha 1     hit 0.79  dNLL +4.84  distinct 1.00  (50s)
+  COV alpha 0.05  hit 0.04  dNLL -0.02  distinct 0.97  (54s)
+  COV alpha 0.1   hit 0.04  dNLL +0.01  distinct 0.97  (57s)
+  COV alpha 0.2   hit 0.12  dNLL +0.05  distinct 1.00  (61s)
+  COV alpha 0.3   hit 0.29  dNLL +0.30  distinct 1.00  (64s)
+  COV alpha 0.5   hit 0.71  dNLL +1.77  distinct 0.98  (68s)
+  COV alpha 0.75  hit 0.79  dNLL +3.97  distinct 1.00  (71s)
+  COV alpha 1     hit 0.79  dNLL +4.80  distinct 1.00  (75s)
+  RND alpha 0.05  hit 0.04  dNLL +0.00  distinct 0.98  (78s)
+  RND alpha 0.1   hit 0.04  dNLL +0.00  distinct 0.97  (82s)
+  RND alpha 0.2   hit 0.04  dNLL +0.02  distinct 1.00  (86s)
+  RND alpha 0.3   hit 0.04  dNLL +0.04  distinct 1.00  (89s)
+  RND alpha 0.5   hit 0.04  dNLL +0.04  distinct 1.00  (93s)
+  RND alpha 0.75  hit 0.00  dNLL +0.42  distinct 1.00  (97s)
+  RND alpha 1     hit 0.00  dNLL +1.15  distinct 1.00  (100s)
+layer 20 best success: J 0.875 (alpha 0.3), HJ 0.500 (alpha 0.3), COV 0.250 (alpha 0.3), RND 0.042 (alpha 0.05)
+done

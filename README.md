@@ -5,7 +5,8 @@ function from recordings?** Qwen3-1.7B, frozen. Partly. Done naively the answer 
 lag-resolved system identification, the black-box lens recovers the backprop lens in the late layers: cos 0.88 at
 block 24 and 0.95 at block 26, at the right scale. Mid layers recover about half of what the noise ceiling allows.
 Predictions were committed before each run ([PREDICTIONS.md](PREDICTIONS.md)). Stage 1 failed 4 of 4. Stage 2 held
-1 of 3 as registered, plus half of a second.
+1 of 3 as registered, plus half of a second. Stage 3 (live steering) failed 3 of 3 for Haufe and covariance: the
+plain J-lens vector steers about three times better than its Haufe pattern Sigma v.
 
 ## The idea
 
@@ -98,13 +99,46 @@ they are pure cross-token (attention) structure, recovered at 0.33-0.40. `skip_c
   either real non-Gaussian / nonlinear structure (Stein's equality failing) or confounding the five lags did not
   absorb. This run cannot tell which. The excess length suggests leftover confounding: a pure nonlinearity has no
   reason to inflate the gain.
-- **Lag 1 plateaus at ~0.37.** From block 17 on, the lag-1 channel is recovered at 0.33-0.40 while its ceiling
-  rises to 0.75-0.86. x_t and x_{t-1} are strongly correlated, so their effects are hard to separate by
+- **Lag 1 plateaus at ~0.37, and is too long.** From block 17 on, the lag-1 channel is recovered at 0.33-0.40
+  while its ceiling rises to 0.75-0.86, and its amplitude is 6.9x (block 9) falling to 2.9x (block 26) the true
+  one, where lag 0 is at 0.96x (Astra's catch, from `stage2_results.json`). x_t and x_{t-1} are strongly correlated, so their effects are hard to separate by
   regression: the classic colored-input problem of FIR identification. That is exactly the previous-token
   (clock) channel of ClockToContent and CoolingTheLens, so the black box sees "now" well and "just before"
   poorly.
 - **Early layers say nothing.** The ground truth itself is noise there (ceilings 0.10-0.27 at blocks 0-6, from
   64 contexts at two output positions).
+
+## Stage 3: live steering, J vs Haufe vs pure covariance
+
+Haufe et al. (2014): a decoder (filter) v is not the direction to push; the matching pattern is Sigma v. Combined with
+Stein, Sigma (W^T u) = Cov(h_l, h_L) u, a steering direction needing no backprop and no inverse (Gemini). Tested on
+live Qwen3-1.7B generation: 24 words, 6 prompts, 7 strengths, equal L2 norm, each method's mean over 2000 words
+removed. Greedy with repetition penalty 1.3, 32 tokens. Success requires coherence (dNLL <= 1 nat under the
+unsteered model, distinct tokens >= 0.5). Lexical: target word appears. Semantic: the unsteered model names the
+target as the topic among the 24 words (chance 4.2%). Implicit: topic recognised with the word absent.
+
+| best over alpha | lexical L14 | L20 | semantic L14 | L20 | implicit L14 | L20 |
+|---|---|---|---|---|---|---|
+| J = u J (lens vector) | **0.70** | **0.86** | **0.63** | **0.81** | 0.06 | 0.06 |
+| HJ = Sigma u J (Haufe) | 0.24 | 0.26 | 0.24 | 0.29 | 0.06 | 0.08 |
+| COV = u Cov(h_L, h_l) | 0.08 | 0.17 | 0.11 | 0.18 | 0.06 | 0.07 |
+| random | 0.01 | 0.03 | 0.05 | 0.08 | 0.05 | 0.07 |
+
+H1 (Haufe beats J by 0.10): **fails**, J is 3x better. H2 (HJ and COV steer the topic without the word):
+**fails**, implicit is at chance for every direction. H3 (COV semantic >= J): **fails**. H0 (J beats random): holds.
+`steer/scores.json`, all texts in `steer/generations.json`.
+
+Example, layer 20, "The best thing about my job is that", target *ocean*: J (0.3) "I can go to the ocean and see all
+of these amazing creatures"; HJ (0.3) "I can see the ocean. The sea breeze carries salt and sand"; COV (0.5) "I can see
+the ocean horizon distance of 10,500 km". Where all three work they look alike; HJ and COV simply work less often.
+
+**Reading.** The filter is the better push. Sigma and the covariance pull every word toward the few
+high-variance directions (top-8 coordinates hold 27-34% of an HJ/COV direction against 7-9% for J; words' directions
+share cos 0.35-0.45 against 0.10-0.15 for J), so at equal norm less of the push is word-specific. Haufe's rule is
+about interpreting a decoder, and says nothing about which direction moves a nonlinear network most per unit norm:
+here the Jacobian-derived covector does. The "semantic field" that pilot 1 seemed to show (HJ writing about streams
+for *river*) does not survive 24 words and a chance-controlled judge. Three pilots on 4 separate calibration words
+set the method (mean removal, repetition penalty, alpha range, scores) before the predictions were committed.
 
 ## Limits
 
@@ -112,13 +146,19 @@ they are pure cross-token (attention) structure, recovered at 0.33-0.40. `skip_c
 - Stage 2 was designed after seeing the stage-1 pilot. Its predictions were committed before its own run
   (`69f5536`), but its design is a response to stage-1 data.
 - The ridge floor in stage 2 spreads the bin 2-4 truth evenly over lags 2, 3, 4, an approximation.
-- No second-order (Hessian) terms, no Haufe steering test. Both were deliberately left out of this repo.
+- No second-order (Hessian) terms.
+- Steering: one model, two layers, greedy decoding, a model-judged topic score. Haufe with a whitened or
+  outlier-trimmed Sigma was not tried.
+- Not done: identification with controlled excitation (shuffled or random input tokens, scored against Jacobians
+  measured on those same inputs), which is the direct test of whether the weak lag-1 recovery is input
+  autocorrelation.
 
 ## Run
 
 ```
 python bbl.py && python analyse.py      # stage 1: ~5 min fit + ~5 min analysis, RTX 3060
 python fir.py                           # stage 2: ~75 min, resumable per layer
+python steer.py                         # stage 3: ~25 min (needs runs/regression_lens.pt from bbl.py for Sigma)
 ```
 Needs Qwen/Qwen3-1.7B and WikiText-103 in the Hugging Face cache, and MathematicalQualiaClaude2 and CoolingTheLens
 (with its `runs/lens_normal.pt`) next to this folder. Large tensors (`runs/*.pt`, `fir/*.pt`) are not committed.

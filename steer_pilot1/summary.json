@@ -1,0 +1,392 @@
+{
+ "14": {
+  "base_nll": [
+   0.6174703240394592,
+   0.6016948819160461,
+   0.6098697781562805,
+   1.0491209030151367,
+   0.6079457998275757,
+   0.9198647737503052
+  ],
+  "base_text": [
+   " saw a lot of birds. I saw 12 birds in the morning, 15 in the afternoon, and 10 in the evening. How",
+   " I can do what I want. I can do what I want, and I can do what I want. I can do what I want. I can do",
+   " in a small village, there was a young girl named Lila who loved to draw. She would spend hours sketching and painting, often in the quiet corners",
+   " of my mother's voice. It was a voice that was always there, always there, and always there. I remember the way it sounded, the way it",
+   " the number of people who have been infected with the virus is 100,000. The number of people who have been infected with the virus",
+   " can't help but imagine a world where the internet is a tool for good, and the digital divide is a thing of the past. I believe that the internet"
+  ],
+  "top8": {
+   "J": 0.1376878023147583,
+   "HJ": 0.39858388900756836,
+   "COV": 0.38195160031318665,
+   "RND": 0.038869500160217285
+  },
+  "median_norm": 155.70565795898438,
+  "score": {
+   "J": {
+    "best_alpha": 0.5,
+    "best_success": 0.08333333333333333,
+    "by_alpha": {
+     "0.5": {
+      "success": 0.08333333333333333,
+      "hit": 0.4583333333333333,
+      "dnll": 0.24284672737121582,
+      "distinct": 0.3125
+     },
+     "1.0": {
+      "success": 0.0,
+      "hit": 0.8333333333333334,
+      "dnll": 0.32672667503356934,
+      "distinct": 0.21875
+     },
+     "2.0": {
+      "success": 0.0,
+      "hit": 0.8333333333333334,
+      "dnll": 0.6330754458904266,
+      "distinct": 0.09375
+     },
+     "4.0": {
+      "success": 0.0,
+      "hit": 0.041666666666666664,
+      "dnll": 5.6650373339653015,
+      "distinct": 0.03125
+     },
+     "8.0": {
+      "success": 0.0,
+      "hit": 0.0,
+      "dnll": 5.6650373339653015,
+      "distinct": 0.03125
+     },
+     "16.0": {
+      "success": 0.0,
+      "hit": 0.75,
+      "dnll": 4.935429602861404,
+      "distinct": 0.046875
+     }
+    }
+   },
+   "HJ": {
+    "best_alpha": 0.5,
+    "best_success": 0.041666666666666664,
+    "by_alpha": {
+     "0.5": {
+      "success": 0.041666666666666664,
+      "hit": 0.041666666666666664,
+      "dnll": 0.2689288854598999,
+      "distinct": 0.546875
+     },
+     "1.0": {
+      "success": 0.0,
+      "hit": 0.125,
+      "dnll": 0.756342202425003,
+      "distinct": 0.21875
+     },
+     "2.0": {
+      "success": 0.0,
+      "hit": 0.08333333333333333,
+      "dnll": 0.1333540380001068,
+      "distinct": 0.0625
+     },
+     "4.0": {
+      "success": 0.0,
+      "hit": 0.0,
+      "dnll": -0.038954734802246094,
+      "distinct": 0.03125
+     },
+     "8.0": {
+      "success": 0.0,
+      "hit": 0.0,
+      "dnll": -0.038954734802246094,
+      "distinct": 0.03125
+     },
+     "16.0": {
+      "success": 0.0,
+      "hit": 0.0,
+      "dnll": 7.543983966112137,
+      "distinct": 0.046875
+     }
+    }
+   },
+   "COV": {
+    "best_alpha": 0.5,
+    "best_success": 0.0,
+    "by_alpha": {
+     "0.5": {
+      "success": 0.0,
+      "hit": 0.0,
+      "dnll": 0.486162930727005,
+      "distinct": 0.515625
+     },
+     "1.0": {
+      "success": 0.0,
+      "hit": 0.0,
+      "dnll": 0.6314837634563446,
+      "distinct": 0.234375
+     },
+     "2.0": {
+      "success": 0.0,
+      "hit": 0.0,
+      "dnll": 0.2886676490306854,
+      "distinct": 0.0625
+     },
+     "4.0": {
+      "success": 0.0,
+      "hit": 0.0,
+      "dnll": 0.28856006264686584,
+      "distinct": 0.0625
+     },
+     "8.0": {
+      "success": 0.0,
+      "hit": 0.0,
+      "dnll": 0.04414719343185425,
+      "distinct": 0.046875
+     },
+     "16.0": {
+      "success": 0.0,
+      "hit": 0.0,
+      "dnll": 0.33371543884277344,
+      "distinct": 0.03125
+     }
+    }
+   },
+   "RND": {
+    "best_alpha": 0.5,
+    "best_success": 0.0,
+    "by_alpha": {
+     "0.5": {
+      "success": 0.0,
+      "hit": 0.0,
+      "dnll": 0.16502979397773743,
+      "distinct": 0.5625
+     },
+     "1.0": {
+      "success": 0.0,
+      "hit": 0.0,
+      "dnll": 0.5987246036529541,
+      "distinct": 0.359375
+     },
+     "2.0": {
+      "success": 0.0,
+      "hit": 0.0,
+      "dnll": 1.4625801742076874,
+      "distinct": 0.1875
+     },
+     "4.0": {
+      "success": 0.0,
+      "hit": 0.0,
+      "dnll": 2.4293963611125946,
+      "distinct": 0.09375
+     },
+     "8.0": {
+      "success": 0.0,
+      "hit": 0.0,
+      "dnll": 5.823301941156387,
+      "distinct": 0.078125
+     },
+     "16.0": {
+      "success": 0.0,
+      "hit": 0.0,
+      "dnll": 2.15848308801651,
+      "distinct": 0.0625
+     }
+    }
+   }
+  }
+ },
+ "20": {
+  "base_nll": [
+   0.6174703240394592,
+   0.6016948819160461,
+   0.6098697781562805,
+   1.0491209030151367,
+   0.6079457998275757,
+   0.9198647737503052
+  ],
+  "base_text": [
+   " saw a lot of birds. I saw 12 birds in the morning, 15 in the afternoon, and 10 in the evening. How",
+   " I can do what I want. I can do what I want, and I can do what I want. I can do what I want. I can do",
+   " in a small village, there was a young girl named Lila who loved to draw. She would spend hours sketching and painting, often in the quiet corners",
+   " of my mother's voice. It was a voice that was always there, always there, and always there. I remember the way it sounded, the way it",
+   " the number of people who have been infected with the virus is 100,000. The number of people who have been infected with the virus",
+   " can't help but imagine a world where the internet is a tool for good, and the digital divide is a thing of the past. I believe that the internet"
+  ],
+  "top8": {
+   "J": 0.25735580921173096,
+   "HJ": 0.6077004671096802,
+   "COV": 0.5887007117271423,
+   "RND": 0.03381406143307686
+  },
+  "median_norm": 624.6747436523438,
+  "score": {
+   "J": {
+    "best_alpha": 0.5,
+    "best_success": 0.041666666666666664,
+    "by_alpha": {
+     "0.5": {
+      "success": 0.041666666666666664,
+      "hit": 1.0,
+      "dnll": 0.30083829164505005,
+      "distinct": 0.25
+     },
+     "1.0": {
+      "success": 0.0,
+      "hit": 1.0,
+      "dnll": 0.34808799624443054,
+      "distinct": 0.125
+     },
+     "2.0": {
+      "success": 0.0,
+      "hit": 1.0,
+      "dnll": 0.3696972727775574,
+      "distinct": 0.046875
+     },
+     "4.0": {
+      "success": 0.0,
+      "hit": 1.0,
+      "dnll": 0.3294486105442047,
+      "distinct": 0.03125
+     },
+     "8.0": {
+      "success": 0.0,
+      "hit": 1.0,
+      "dnll": 0.3294486105442047,
+      "distinct": 0.03125
+     },
+     "16.0": {
+      "success": 0.0,
+      "hit": 1.0,
+      "dnll": 0.3294486105442047,
+      "distinct": 0.03125
+     }
+    }
+   },
+   "HJ": {
+    "best_alpha": 0.5,
+    "best_success": 0.125,
+    "by_alpha": {
+     "0.5": {
+      "success": 0.125,
+      "hit": 0.125,
+      "dnll": 0.536776602268219,
+      "distinct": 0.59375
+     },
+     "1.0": {
+      "success": 0.0,
+      "hit": 0.125,
+      "dnll": 0.3302256166934967,
+      "distinct": 0.109375
+     },
+     "2.0": {
+      "success": 0.0,
+      "hit": 0.0,
+      "dnll": -0.038954734802246094,
+      "distinct": 0.03125
+     },
+     "4.0": {
+      "success": 0.0,
+      "hit": 0.0,
+      "dnll": -0.038954734802246094,
+      "distinct": 0.03125
+     },
+     "8.0": {
+      "success": 0.0,
+      "hit": 0.0,
+      "dnll": -0.038954734802246094,
+      "distinct": 0.03125
+     },
+     "16.0": {
+      "success": 0.0,
+      "hit": 0.0,
+      "dnll": 0.47965705394744873,
+      "distinct": 0.0625
+     }
+    }
+   },
+   "COV": {
+    "best_alpha": 0.5,
+    "best_success": 0.0,
+    "by_alpha": {
+     "0.5": {
+      "success": 0.0,
+      "hit": 0.0,
+      "dnll": 0.35178816318511963,
+      "distinct": 0.5625
+     },
+     "1.0": {
+      "success": 0.0,
+      "hit": 0.0,
+      "dnll": 0.5655424296855927,
+      "distinct": 0.21875
+     },
+     "2.0": {
+      "success": 0.0,
+      "hit": 0.0,
+      "dnll": -0.038954734802246094,
+      "distinct": 0.03125
+     },
+     "4.0": {
+      "success": 0.0,
+      "hit": 0.0,
+      "dnll": -0.038954734802246094,
+      "distinct": 0.03125
+     },
+     "8.0": {
+      "success": 0.0,
+      "hit": 0.0,
+      "dnll": 0.3901873230934143,
+      "distinct": 0.0625
+     },
+     "16.0": {
+      "success": 0.0,
+      "hit": 0.0,
+      "dnll": 0.24684733152389526,
+      "distinct": 0.03125
+     }
+    }
+   },
+   "RND": {
+    "best_alpha": 0.5,
+    "best_success": 0.0,
+    "by_alpha": {
+     "0.5": {
+      "success": 0.0,
+      "hit": 0.0,
+      "dnll": 0.1562444567680359,
+      "distinct": 0.65625
+     },
+     "1.0": {
+      "success": 0.0,
+      "hit": 0.0,
+      "dnll": 0.6297803521156311,
+      "distinct": 0.515625
+     },
+     "2.0": {
+      "success": 0.0,
+      "hit": 0.0,
+      "dnll": 0.5995761454105377,
+      "distinct": 0.171875
+     },
+     "4.0": {
+      "success": 0.0,
+      "hit": 0.0,
+      "dnll": 1.1840975284576416,
+      "distinct": 0.0625
+     },
+     "8.0": {
+      "success": 0.0,
+      "hit": 0.0,
+      "dnll": 0.7880918681621552,
+      "distinct": 0.03125
+     },
+     "16.0": {
+      "success": 0.0,
+      "hit": 0.0,
+      "dnll": 0.41021355986595154,
+      "distinct": 0.03125
+     }
+    }
+   }
+  }
+ }
+}
