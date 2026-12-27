@@ -1,0 +1,23 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   1%|          | 3/311 [00:00<00:14, 21.17it/s]Loading weights:   2%|2         | 7/311 [00:00<00:16, 18.18it/s]Loading weights:   3%|2         | 9/311 [00:00<00:17, 16.81it/s]Loading weights:   4%|3         | 11/311 [00:00<00:19, 15.63it/s]Loading weights:  87%|########7 | 271/311 [00:00<00:00, 684.98it/s]Loading weights: 100%|##########| 311/311 [00:00<00:00, 406.24it/s]
+layer 14: cos_W_J 0.429, cos_W_COV 0.447, cos_COV_J 0.259, top8_W 0.098, pairwise_W 0.194
+layer 20: cos_W_J 0.640, cos_W_COV 0.353, cos_COV_J 0.273, top8_W 0.085, pairwise_W 0.151
+layer 14: median |h| 156.6; top-8-coordinate share of |dir|^2: W 0.098; mean pairwise cos between words: W 0.194
+  baseline: distinct 1.00, hits for any test word 0
+  W   alpha 0.05  hit 0.03  topic 0.07  dNLL +0.00  distinct 1.00  (22s)
+  W   alpha 0.1   hit 0.03  topic 0.09  dNLL -0.02  distinct 0.97  (44s)
+  W   alpha 0.2   hit 0.11  topic 0.15  dNLL +0.03  distinct 0.97  (66s)
+  W   alpha 0.3   hit 0.25  topic 0.31  dNLL +0.22  distinct 1.00  (89s)
+  W   alpha 0.5   hit 0.83  topic 0.72  dNLL +0.74  distinct 1.00  (112s)
+  W   alpha 0.75  hit 0.99  topic 0.89  dNLL +1.55  distinct 1.00  (135s)
+  W   alpha 1     hit 1.00  topic 0.92  dNLL +2.65  distinct 1.00  (156s)
+layer 20: median |h| 623.3; top-8-coordinate share of |dir|^2: W 0.085; mean pairwise cos between words: W 0.151
+  baseline: distinct 1.00, hits for any test word 0
+  W   alpha 0.05  hit 0.03  topic 0.07  dNLL -0.01  distinct 1.00  (22s)
+  W   alpha 0.1   hit 0.11  topic 0.15  dNLL -0.03  distinct 0.97  (43s)
+  W   alpha 0.2   hit 0.55  topic 0.50  dNLL +0.07  distinct 0.97  (65s)
+  W   alpha 0.3   hit 0.90  topic 0.81  dNLL +0.36  distinct 0.97  (88s)
+  W   alpha 0.5   hit 1.00  topic 0.92  dNLL +0.85  distinct 0.97  (111s)
+  W   alpha 0.75  hit 1.00  topic 0.94  dNLL +1.92  distinct 0.94  (134s)
+  W   alpha 1     hit 1.00  topic 0.97  dNLL +3.01  distinct 0.91  (157s)
+done
+exit 0

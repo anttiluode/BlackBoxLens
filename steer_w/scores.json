@@ -1,0 +1,86 @@
+{
+ "14": {
+  "J": {
+   "lexical": 0.7013888888888888,
+   "lexical_alpha": 0.3,
+   "semantic": 0.6319444444444444,
+   "implicit": 0.0625,
+   "lexical_wholeword": 0.5833333333333334,
+   "implicit_heldout": 0.041666666666666664
+  },
+  "HJ": {
+   "lexical": 0.2361111111111111,
+   "lexical_alpha": 0.3,
+   "semantic": 0.24305555555555555,
+   "implicit": 0.0625,
+   "lexical_wholeword": 0.18055555555555555,
+   "implicit_heldout": 0.006944444444444444
+  },
+  "COV": {
+   "lexical": 0.0763888888888889,
+   "lexical_alpha": 0.5,
+   "semantic": 0.1111111111111111,
+   "implicit": 0.05555555555555555,
+   "lexical_wholeword": 0.06944444444444445,
+   "implicit_heldout": 0.034722222222222224
+  },
+  "W": {
+   "lexical": 0.4930555555555556,
+   "lexical_alpha": 0.5,
+   "semantic": 0.4305555555555556,
+   "implicit": 0.09027777777777778,
+   "lexical_wholeword": 0.4305555555555556,
+   "implicit_heldout": 0.09027777777777778
+  },
+  "RND": {
+   "lexical": 0.006944444444444444,
+   "lexical_alpha": 0.75,
+   "semantic": 0.04861111111111111,
+   "implicit": 0.04861111111111111,
+   "lexical_wholeword": 0.006944444444444444,
+   "implicit_heldout": 0.04861111111111111
+  }
+ },
+ "20": {
+  "J": {
+   "lexical": 0.8611111111111112,
+   "lexical_alpha": 0.3,
+   "semantic": 0.8055555555555556,
+   "implicit": 0.0625,
+   "lexical_wholeword": 0.7569444444444444,
+   "implicit_heldout": 0.0625
+  },
+  "HJ": {
+   "lexical": 0.2638888888888889,
+   "lexical_alpha": 0.3,
+   "semantic": 0.2847222222222222,
+   "implicit": 0.08333333333333333,
+   "lexical_wholeword": 0.16666666666666666,
+   "implicit_heldout": 0.08333333333333333
+  },
+  "COV": {
+   "lexical": 0.16666666666666666,
+   "lexical_alpha": 0.3,
+   "semantic": 0.18055555555555555,
+   "implicit": 0.06944444444444445,
+   "lexical_wholeword": 0.09722222222222222,
+   "implicit_heldout": 0.05555555555555555
+  },
+  "W": {
+   "lexical": 0.8194444444444444,
+   "lexical_alpha": 0.3,
+   "semantic": 0.7430555555555556,
+   "implicit": 0.05555555555555555,
+   "lexical_wholeword": 0.6736111111111112,
+   "implicit_heldout": 0.05555555555555555
+  },
+  "RND": {
+   "lexical": 0.027777777777777776,
+   "lexical_alpha": 0.5,
+   "semantic": 0.08333333333333333,
+   "implicit": 0.06944444444444445,
+   "lexical_wholeword": 0.027777777777777776,
+   "implicit_heldout": 0.05555555555555555
+  }
+ }
+}

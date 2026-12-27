@@ -6,7 +6,9 @@ lag-resolved system identification, the black-box lens recovers the backprop len
 block 24 and 0.95 at block 26, at the right scale. Mid layers recover about half of what the noise ceiling allows.
 Predictions were committed before each run ([PREDICTIONS.md](PREDICTIONS.md)). Stage 1 failed 4 of 4. Stage 2 held
 1 of 3 as registered, plus half of a second. Stage 3 (live steering) failed 3 of 3 for Haufe and covariance: the
-plain J-lens vector steers about three times better than its Haufe pattern Sigma v.
+plain J-lens vector steers about three times better than its Haufe pattern Sigma v. Stage 4 held 3 of 3: the
+forward-only regression lens W steers at 0.49 (layer 14) and 0.82 (layer 20) against the backprop lens's 0.70 and
+0.86, with no gradient anywhere.
 
 ## The idea
 
@@ -149,8 +151,7 @@ being absent; J leads there too.)
 **Two asymmetries (Gemini's).** J and HJ use the same suffix-sum J-lens, so J vs HJ is a clean test of
 multiplying by Sigma. COV uses the same-position covariance, so it also drops the cross-position part. And COV is
 unwhitened: stage 2's whitened regression lens W matched J at 0.88-0.95 in late layers, while COV fails here, so
-gradient-free steering, if it works at all, would need W, not COV. **Steering with W directly was not tested**; it is
-the experiment that would connect the two halves of this repo.
+gradient-free steering, if it works at all, would need W, not COV. Stage 4 tests exactly that.
 
 **Reading.** The filter is the better push. Sigma and the covariance pull every word toward the few
 high-variance directions (top-8 coordinates hold 27-34% of an HJ/COV direction against 7-9% for J; words' directions
@@ -159,6 +160,41 @@ about interpreting a decoder, and says nothing about which direction moves a non
 here the Jacobian-derived covector does. The "semantic field" that pilot 1 seemed to show (HJ writing about streams
 for *river*) does not survive 24 words and a chance-controlled judge. Three pilots on 4 separate calibration words
 set the method (mean removal, repetition penalty, alpha range, scores) before the predictions were committed.
+
+## Stage 4: steering with the regression lens W (gradient-free)
+
+The link between stages 2 and 3 (Astra's question). W_l = Cov(h_{L,t}, h_{l,t}) (Sigma_l + lambda I)^{-1}: same
+position, forward passes only, ridge by cross-fold R2 (2 x 1024 WikiText train passages, 98 s to fit both layers).
+Direction u W, mean over 2000 words removed, unit norm. Everything else identical to stage 3. Predictions committed
+after fitting W and seeing its diagnostics, before any steered generation (`d99e4ca`).
+
+| best over alpha | lexical L14 | L20 | semantic L14 | L20 | whole-word lexical L14 | L20 | implicit, held-out alpha L14 | L20 |
+|---|---|---|---|---|---|---|---|---|
+| J (backprop) | **0.70** | **0.86** | **0.63** | **0.81** | **0.58** | **0.76** | 0.04 | 0.06 |
+| **W (forward only)** | 0.49 | 0.82 | 0.43 | 0.74 | 0.43 | 0.67 | 0.09 | 0.06 |
+| HJ | 0.24 | 0.26 | 0.24 | 0.29 | 0.18 | 0.17 | 0.01 | 0.08 |
+| COV | 0.08 | 0.17 | 0.11 | 0.18 | 0.07 | 0.10 | 0.04 | 0.06 |
+| random | 0.01 | 0.03 | 0.05 | 0.08 | 0.01 | 0.03 | 0.05 | 0.06 |
+
+W1 (W beats COV by 0.10): holds, 0.49 vs 0.08. W2 (W at least half of J): holds, 0.49 vs 0.70. W3 (W semantic >=
+HJ): holds, 0.43 vs 0.24. `steer_w/scores.json`, texts in `steer_w/generations.json`.
+
+| | cos(W dir, J dir) | top-8 coordinate share | word pairwise cos |
+|---|---|---|---|
+| layer 14 | 0.43 | 0.10 (J 0.09, COV 0.34) | 0.19 (J 0.15, COV 0.36) |
+| layer 20 | 0.64 | 0.09 (J 0.07, COV 0.29) | 0.15 (J 0.10, COV 0.35) |
+
+Example, layer 20, alpha 0.3, "The best thing about my job is that", *ocean*: "I get to see the ocean every day. The
+worst part of this job, however, is being stuck in a boat for months at sea".
+
+**Reading.** The whitening step is what matters, for control as well as for reading. COV and W differ only by
+Sigma^{-1}: removing it puts a third of the push into 8 coordinates and steering collapses (0.08); keeping it gives
+a direction shaped like J's (0.10 top-8 share) that steers at 0.49 in the middle of the network and 0.82 at layer
+20, 95% of the backprop lens there. That tracks stage 2: the black box recovers the Jacobian best in late layers,
+and it steers best there. W reaches its best at a larger push in layer 14 (0.5 vs J's 0.3), consistent with it
+pointing only 0.43 of the way to J. Implicit topic steering stays at chance for every direction, W included.
+So a usable control direction for a concept can be identified from passive recordings and the readout alone, with
+no gradient, in the layers where identification works.
 
 ## Limits
 
@@ -179,6 +215,7 @@ set the method (mean removal, repetition penalty, alpha range, scores) before th
 python bbl.py && python analyse.py      # stage 1: ~5 min fit + ~5 min analysis, RTX 3060
 python fir.py                           # stage 2: ~75 min, resumable per layer
 python steer.py                         # stage 3: ~25 min (needs runs/regression_lens.pt from bbl.py for Sigma)
+python wsteer.py                        # stage 4: ~2 min fit + ~6 min steering (needs steer/ from stage 3)
 ```
 Needs Qwen/Qwen3-1.7B and WikiText-103 in the Hugging Face cache, and MathematicalQualiaClaude2 and CoolingTheLens
 (with its `runs/lens_normal.pt`) next to this folder. Large tensors (`runs/*.pt`, `fir/*.pt`) are not committed.

@@ -1,3 +1,4 @@
 runs*/*.pt
 __pycache__/
 fir*/*.pt
+steer_w/*.pt
