@@ -129,3 +129,16 @@ coordinate share 0.10 / 0.09 (J 0.09 / 0.07, COV 0.34 / 0.29); word pairwise cos
 - **W2 (passive identification gives a usable control direction).** W lexical >= 0.5 x J lexical (J: 0.701).
 - **W3.** W semantic >= HJ semantic (HJ: 0.243).
 Layer 20 reported with the same rules (J 0.861 / COV 0.167 lexical), plus whole-word and held-out-strength checks.
+
+## Stage 5: the zero-cost baseline, steering with the plain unembedding u (before any steered generation)
+
+Direction for word w: u_w (unembedding row times final-norm gain, M = I, the logit-lens vector), minus its mean over
+the same 2000 reference words, unit norm. Everything else exactly as stages 3-4. Known before writing: median
+cos(u dir, J dir) is low at layer 14 and higher at layer 20 (README limits: 0.13 and 0.49 for the raw vectors; the
+mean-removed directions are not yet measured).
+
+**Predictions (registered substring scores, best over alpha):**
+- **U1 (W earns its calibration mid-network).** Layer 14: W lexical (0.493) >= U lexical + 0.10.
+- **U2 (and late).** Layer 20: W lexical (0.819) >= U lexical + 0.05.
+- **U3.** Layer 14: W semantic (0.431) >= U semantic + 0.10.
+If U2 fails, late-layer steering needs no fit at all and the case for W rests on middle layers.
