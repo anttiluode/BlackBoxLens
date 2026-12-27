@@ -178,3 +178,17 @@ minus the unsteered discrimination; best over lens, layer and strength unless st
   half its flag|false rise.
 - **F3 (W reaches the computation).** Working cloud, layer 20: best gain with W >= best gain with u + 0.05.
 - **F0 (room to move).** Unsteered flag|false <= 0.80; if it is higher, F1-F3 are reported but read as ceiling-limited.
+
+### Stage 6 addendum: the J-lens paper's own swap (written before any swap is run)
+
+The paper (sec. 2.5, 3.4) swaps differently: V = [v_s v_t] of raw lens vectors, coordinates read jointly with the
+pseudoinverse c = pinv(V) h, written back as h + a V(sigma(c) - c) with sigma exchanging the two coordinates (a full
+two-way exchange; the part of h outside span(v_s, v_t) is untouched), at every position, clamped over a range of
+layers. Success: the new answer is the model's top output. Added arm, run after the registered arms, which are
+unchanged: raw vectors (u, or u W; no centring, no normalising), a in {1, 2, 4, 8}; single layers 20 and 28 for
+U and W, and U clamped over layers 12-20 (30-50% depth) and 20-28 (50-70%). Scored by the registered flip / leak
+and by top-1 (the greedy continuation begins with a new-answer form, on prompts whose clean greedy answer is right).
+
+- **S5 (method).** Best top-1 of any paper-style arm >= best flip&noleak of the registered swap + 0.10.
+- **S6 (clamping over depth).** U clamped over 20-28 >= U at single layer 20 and at single layer 28 (top-1) + 0.10.
+- Reference, not a prediction: the paper reports 54-70% top-1 with backprop J-lens vectors on Claude models.

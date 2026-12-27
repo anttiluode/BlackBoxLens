@@ -140,6 +140,112 @@ def collect(lps, index):
     return {k: dict(old=lse(v["old"]), new=lse(v["new"]), bridge=v["bridge"][0]) for k, v in out.items()}
 
 
+# ---------------------------------------------------------------- stage 6b: the paper's own swap (addendum)
+
+PAPER_ALPHAS = [1, 2, 4, 8]
+PAPER_ARMS = [("U", [20]), ("U", [28]), ("W", [20]), ("W", [28]),
+              ("U", list(range(12, 21))), ("U", list(range(20, 29)))]      # 30-50% and 50-70% of 40 layers
+
+
+class PinvSwap:
+    """Lens-coordinate swap as in the J-lens paper (sec. 2.5): V = [v_s v_t], c = pinv(V) h,
+    h <- h + a V(sigma(c) - c), sigma exchanging the two coordinates; every position, every layer of the arm
+    (clamped over the range). Raw vectors (no centring, no normalising), as the paper uses raw J-lens rows."""
+    def __init__(self, model, layers):
+        self.cfg = {}
+        self.hs = [parts(model)[1][l - 1].register_forward_hook(lambda m, i, o, l=l: self.hook(l, o)) for l in layers]
+
+    def hook(self, l, o):
+        cfg = self.cfg.get(l)
+        if cfg is None:
+            return o
+        h = out_tensor(o)
+        a, V, P = cfg                                            # V (B, d, 2), P (B, 2, d)
+        c = torch.einsum("btd,bkd->btk", h.float(), P)
+        add = a * torch.einsum("btk,bdk->btd", c.flip(-1) - c, V)
+        return replace_out(o, h + add.to(h.dtype))
+
+    def remove(self):
+        for x in self.hs:
+            x.remove()
+
+
+@torch.no_grad()
+def greedy_starts(model, tok, setter, forms_per_prompt, dev, new=4):
+    """Greedy continuation of every prompt (under whatever setter(rows) installs); True if it begins with one of
+    the prompt's forms. This is the paper's top-1 criterion, made to work for answers that span several tokens."""
+    tok.padding_side = "left"
+    enc = tok([p[0] for p in PROMPTS], return_tensors="pt", padding=True, add_special_tokens=False).to(dev)
+    setter(list(range(len(PROMPTS))))
+    out = model.generate(**enc, max_new_tokens=new, do_sample=False, pad_token_id=tok.pad_token_id or tok.eos_token_id)
+    setter(None)
+    txt = [tok.decode(o[enc["input_ids"].shape[1]:], skip_special_tokens=True).strip().lower() for o in out]
+    return [any(t.startswith(f.lower()) for f in forms_per_prompt[k]) for k, t in enumerate(txt)], txt
+
+
+def paper_arm(model, tok, head, clean, ok, dev, log, out):
+    top_ok, _ = greedy_starts(model, tok, lambda r: None, [p[3] for p in PROMPTS], dev)
+    ok1 = [k for k in range(len(PROMPTS)) if top_ok[k]]
+    log(f"paper arm: clean greedy answer correct on {len(ok1)}/{len(PROMPTS)}; log-prob criterion set {len(ok)}")
+    recs = []
+    for lens, layers in PAPER_ARMS:
+        Vs, Ps = {}, {}
+        for l in layers:
+            if lens == "W":
+                D = load_layer(MODEL, l, model, tok)
+                if D["W"] is None:
+                    break
+            V = []
+            for p in PROMPTS:
+                vs = head[tok.encode(" " + p[1], add_special_tokens=False)[0]]
+                vt = head[tok.encode(" " + p[2], add_special_tokens=False)[0]]
+                if lens == "W":
+                    vs, vt = vs @ D["W"], vt @ D["W"]
+                V.append(torch.stack([vs, vt], 1))
+            V = torch.stack(V)                                   # (N, d, 2)
+            Vs[l], Ps[l] = V, torch.linalg.pinv(V)
+        else:
+            sw = PinvSwap(model, layers)
+            tag = f"{lens} L{layers[0]}" + (f"-{layers[-1]}" if len(layers) > 1 else "")
+            try:
+                for a in PAPER_ALPHAS:
+                    def setter(rows, a=a):
+                        sw.cfg = {} if rows is None else {
+                            l: (a, Vs[l][rows].to(dev), Ps[l][rows].to(dev)) for l in layers}
+                    # log-prob criterion, same items as the main arms
+                    items, index = [], []
+                    for k, (p, ob, nb, oa, na) in enumerate(PROMPTS):
+                        for kind, forms in (("old", oa), ("new", na)):
+                            for f in forms:
+                                items.append((p, " " + f))
+                                index.append((k, kind))
+                        items.append((p, " " + nb))
+                        index.append((k, "bridge"))
+                    lps = []
+                    for i in range(0, len(items), 24):
+                        setter([k for k, _ in index[i:i + 24]])
+                        lps += seq_logprobs(model, tok, items[i:i + 24], dev, batch=24)
+                    setter(None)
+                    r = collect(lps, index)
+                    top, txt = greedy_starts(model, tok, setter, [p[4] for p in PROMPTS], dev)
+                    for k in range(len(PROMPTS)):
+                        v, c0 = r[k], clean[k]
+                        recs.append(dict(arm=tag, lens=lens, layers=layers, alpha=a, prompt=k, in_ok=k in ok, in_ok1=k in ok1,
+                                         flip=bool(v["new"] > v["old"] and v["new"] >= c0["old"] - 3),
+                                         leak=bool(v["bridge"] > v["new"]), top1=bool(top[k]), text=txt[k],
+                                         d_margin=(v["new"] - v["old"]) - (c0["new"] - c0["old"])))
+                    rr = [q for q in recs if q["arm"] == tag and q["alpha"] == a]
+                    f = [q for q in rr if q["in_ok"]]
+                    t = [q for q in rr if q["in_ok1"]]
+                    log(f"paper {tag:9s} a {a:<2d} flip {np.mean([q['flip'] for q in f]):.2f}  "
+                        f"leak {np.mean([q['leak'] for q in f]):.2f}  flip&noleak {np.mean([q['flip'] and not q['leak'] for q in f]):.2f}  "
+                        f"top-1 {np.mean([q['top1'] for q in t]):.2f}  margin shift {np.median([q['d_margin'] for q in f]):+.2f}"
+                        f"  | spider: {txt[0]!r}")
+            finally:
+                sw.remove()
+            json.dump(recs, open(os.path.join(out, "paper_arm.json"), "w"), indent=1)
+
+
 def main():
     torch.backends.cuda.matmul.allow_tf32 = False
     dev = "cuda"
@@ -156,11 +262,12 @@ def main():
     head = head_weight(model)
     ref_u = ref_means(head, tok)
     clean = evaluate(model, tok, None, None, dev)
+    paper_only = "--paper_only" in sys.argv
     ok = [k for k, v in clean.items() if v["old"] > v["new"]]
     log(f"clean model correct on {len(ok)}/{len(PROMPTS)} prompts: "
         + ", ".join(f"{PROMPTS[k][1]}" for k in ok))
     recs = []
-    for lens, layers in (("U", U_LAYERS), ("W", W_LAYERS)):
+    for lens, layers in (() if paper_only else (("U", U_LAYERS), ("W", W_LAYERS))):
         for l in layers:
             D = load_layer(MODEL, l, model, tok)
             if lens == "W" and D["W"] is None:
@@ -186,6 +293,7 @@ def main():
             finally:
                 sw.remove()
             json.dump(dict(clean=clean, ok=ok, recs=recs), open(os.path.join(out, "results.json"), "w"), indent=1)
+    paper_arm(model, tok, head, clean, ok, dev, log, out)
     log("done")
 
 
