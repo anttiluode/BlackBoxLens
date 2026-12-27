@@ -142,3 +142,23 @@ mean-removed directions are not yet measured).
 - **U2 (and late).** Layer 20: W lexical (0.819) >= U lexical + 0.05.
 - **U3.** Layer 14: W semantic (0.431) >= U semantic + 0.10.
 If U2 fails, late-layer steering needs no fit at all and the case for W rests on middle layers.
+
+## Stage 6: two-hop concept swap on Qwen3-14B 4-bit (before any swap is run)
+
+Does a direction change the model's computation, or only its words? 20 two-hop prompts whose bridge entity is
+never written ("The number of legs on the animal that spins webs is": spider -> 8). At the input of block l, every
+position: c_t = max(0, d_old . (h_t - mu)), h_t <- h_t + g c_t (d_new - d_old), g in {1, 2, 4, 8, 16, 32}. Control:
+plain addition s median|h_l| d_new, s in {0.1 ... 1}. Lens U (u - mean_ref u, all of layers 12-32) and W
+((u - mean_ref u) W, layers 20 and 28 where the 14B fit exists; 40 layers, so 20 = 50% and 28 = 70% depth).
+flip: log P(new answer) > log P(old answer) and log P(new answer) >= clean log P(old answer) - 3. leak: the new
+bridge word is more likely as the next token than the new answer. Scored on prompts the clean model gets right.
+All rates best over the strength grid.
+
+Known before writing: on 14B, style clouds at layer 28 moved the judge more with W than with U at s <= 0.3
+(small effects); on 1.7B, U beat W for single-word steering.
+
+**Predictions:**
+- **S1 (W reaches the computation mid-network).** Layer 20: flip(W, swap) >= flip(U, swap) + 0.15.
+- **S2 (U leaks the word late).** Layer 28, at each lens's best-flip gain: leak(U) > leak(W).
+- **S3 (subtraction matters).** Layer 20, best lens: flip(swap) >= flip(add) + 0.10.
+- **S4 (it works at all).** Best flip&noleak over all lenses and layers >= 0.30.
