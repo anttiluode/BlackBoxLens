@@ -118,7 +118,8 @@ def evaluate(model, tok, sw, cfg_for, dev):
         index.append((k, "bridge"))
     rows = [k for k, _ in index]
     if cfg_for is None:
-        sw.cfg = None
+        if sw is not None:
+            sw.cfg = None
     else:
         mode, x, Dold, Dnew, mu, med = cfg_for
         sel = torch.tensor(rows)
@@ -247,9 +248,15 @@ def paper_arm(model, tok, head, clean, ok, dev, log, out):
 
 
 def main():
+    global MODEL, U_LAYERS, W_LAYERS, GAINS, ADDS, PAPER_ALPHAS, PAPER_ARMS, PROMPTS
     torch.backends.cuda.matmul.allow_tf32 = False
     dev = "cuda"
     out = os.path.join(HERE, "swap14b")
+    if "--smoke" in sys.argv:          # plumbing check on Qwen3-1.7B, CPU, 3 prompts, every arm once
+        MODEL, dev, out = "Qwen/Qwen3-1.7B", "cpu", os.path.join(HERE, "swap_smoke")
+        U_LAYERS, W_LAYERS, GAINS, ADDS, PAPER_ALPHAS = [14], [20], [0, 4], [0.0, 0.3], [0, 2]   # 0 must equal clean
+        PAPER_ARMS = [("U", [14]), ("W", [20]), ("U", [12, 13, 14])]
+        PROMPTS = PROMPTS[:3]
     os.makedirs(out, exist_ok=True)
     logf = open(os.path.join(out, "log.txt"), "a", encoding="utf-8")
 
@@ -258,7 +265,7 @@ def main():
         logf.write(s + "\n")
         logf.flush()
 
-    model, tok = load_model(MODEL)
+    model, tok = load_model(MODEL, dev)
     head = head_weight(model)
     ref_u = ref_means(head, tok)
     clean = evaluate(model, tok, None, None, dev)
