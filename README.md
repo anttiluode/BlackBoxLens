@@ -261,7 +261,7 @@ Examples (U, layer 20): Eiffel Tower capital -> "Tokyo", monkeys' fruit colour -
 number moves, to the wrong count).
 
 S1 (W >= U + 0.15 at layer 20): **fails**, 0.79 vs 0.84. S2 (U leaks more at layer 28): **fails**, neither leaks
-at its best gain (0.00 / 0.00). S3 (swap >= add + 0.10 at layer 20): **holds**, 0.84 vs 0.63 (W: 0.79 vs 0.37).
+at its best gain (0.00 / 0.00). S3 (swap >= add + 0.10 at layer 20, registered flip): **holds**, 0.84 vs 0.68 (W: 0.79 vs 0.37).
 S4 (some arm >= 0.30 flip & no leak): **holds**, 0.89. S5 (paper-style top-1 >= registered + 0.10): **fails**,
 0.50 vs 0.89 (and 0.50 vs 0.69 on the same top-1 rule). S6 (clamping over a layer range helps): **fails**, both
 ranges collapse. `swap14b/`.
