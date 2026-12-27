@@ -90,3 +90,26 @@ Compared: u B_0 vs bin 0; u B_1 vs bin 1; u (B_2 + B_3 + B_4) vs bin 2-4. Median
 - **Q3.** Full-variant bin-1 agreement >= 0.30, median over those six layers.
 - Descriptive: ridge floor per layer (same ridge on a linear target built from the ground-truth bins, with bin
   2-4 split evenly across lags 2, 3, 4), all 12 layers, early layers.
+
+## Stage 3: live steering, J vs Haufe vs pure covariance (before the full run; after three pilots on 4 calibration words)
+
+**Directions** at the input of block l, unit norm, push = alpha x median|h_l| at every position, greedy decoding with
+repetition penalty 1.3, 32 new tokens:
+J = u J_l; HJ = Sigma_l u J_l (Haufe pattern); COV = u Cov(h_{L,t}, h_{l,t}) (same-position, forward only, no inverse;
+= Sigma W^T u); RND = random. Each method's mean over a 2000-word reference vocabulary is subtracted first (pilot 1:
+unrelated words' directions shared cos 0.84-0.94 without it). 24 test words (none used in the pilots), 6 prompts,
+alpha in {0.05, 0.1, 0.2, 0.3, 0.5, 0.75, 1}. Layer 14 primary, layer 20 secondary (same rules, reported).
+
+**Scores** (per direction, best over alpha): coherent = dNLL <= 1 nat under the unsteered model and distinct-token
+ratio >= 0.5. Lexical = target word in the text & coherent. Semantic = the unsteered model, given
+text + "One word for the topic of this text:", ranks the target first among the 24 test words (chance 1/24) &
+coherent. Implicit = semantic & target word absent.
+
+**Pilot readout (calibration words, not scored):** lexical J 0.79 / HJ 0.25 / COV 0.08 at layer 14; implicit at
+chance with only 4 candidates.
+
+**Predictions, layer 14:**
+- **H1 (the Haufe claim as originally proposed).** HJ lexical >= J lexical + 0.10. The pilot says it will fail.
+- **H2 (semantic field, Gemini).** Implicit: HJ >= J + 0.05 and COV >= J + 0.05, and both >= RND + 0.05.
+- **H3 (pure covariance).** COV semantic >= J semantic.
+- **H0 (sanity).** J lexical >= RND lexical + 0.30.
