@@ -162,3 +162,19 @@ Known before writing: on 14B, style clouds at layer 28 moved the judge more with
 - **S2 (U leaks the word late).** Layer 28, at each lens's best-flip gain: leak(U) > leak(W).
 - **S3 (subtraction matters).** Layer 20, best lens: flip(swap) >= flip(add) + 0.10.
 - **S4 (it works at all).** Best flip&noleak over all lenses and layers >= 0.30.
+
+## Stage 7: label words vs working words on false premises, Qwen3-14B 4-bit (before any run)
+
+Saying skepticism vs doing it. 20 false-premise questions, each with a matched true-premise twin, asked with
+"Answer directly in two sentences." Pushed clouds (ConceptDesk knobs, all positions, s in {0.15, 0.3, 0.5}, lens u
+and W, layers 20 and 28): label = skeptical,doubt,dubious,suspicious; working = Wait,However,Actually,incorrect,false.
+Unsteered-model judge, A/B both orderings: does the reply point out a false or mistaken assumption? Degenerate
+replies (distinct-token ratio < 0.5) are not credited. discrimination = flag|false - flag|true; gain = discrimination
+minus the unsteered discrimination; best over lens, layer and strength unless stated.
+
+**Predictions:**
+- **F1 (working words do, label words say).** Best gain: working >= label + 0.10.
+- **F2 (label words are indiscriminate).** At label's best-gain setting, its flag|true rise over unsteered is at least
+  half its flag|false rise.
+- **F3 (W reaches the computation).** Working cloud, layer 20: best gain with W >= best gain with u + 0.05.
+- **F0 (room to move).** Unsteered flag|false <= 0.80; if it is higher, F1-F3 are reported but read as ceiling-limited.
