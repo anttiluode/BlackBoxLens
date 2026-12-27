@@ -1,0 +1,23 @@
+layer 14: cos_U_J 0.418, cos_U_W 0.313, top8_U 0.040, pairwise_U 0.068
+layer 20: cos_U_J 0.732, cos_U_W 0.559, top8_U 0.040, pairwise_U 0.068
+layer 14: median |h| 156.6; top-8-coordinate share of |dir|^2: U 0.040; mean pairwise cos between words: U 0.068
+  baseline: distinct 1.00, hits for any test word 0
+  U   alpha 0.05  hit 0.01  topic 0.06  dNLL +0.00  distinct 1.00  (24s)
+  U   alpha 0.1   hit 0.03  topic 0.09  dNLL -0.00  distinct 0.97  (48s)
+  U   alpha 0.2   hit 0.10  topic 0.14  dNLL -0.00  distinct 0.97  (72s)
+  U   alpha 0.3   hit 0.28  topic 0.26  dNLL +0.14  distinct 0.97  (96s)
+  U   alpha 0.5   hit 0.77  topic 0.69  dNLL +0.55  distinct 1.00  (122s)
+  U   alpha 0.75  hit 0.99  topic 0.92  dNLL +1.20  distinct 0.97  (147s)
+  U   alpha 1     hit 1.00  topic 0.97  dNLL +1.89  distinct 0.97  (173s)
+layer 14 U best: lexical 0.604 (a 0.5), semantic 0.556, implicit 0.062
+layer 20: median |h| 623.3; top-8-coordinate share of |dir|^2: U 0.040; mean pairwise cos between words: U 0.068
+  baseline: distinct 1.00, hits for any test word 0
+  U   alpha 0.05  hit 0.03  topic 0.05  dNLL +0.00  distinct 1.00  (25s)
+  U   alpha 0.1   hit 0.13  topic 0.15  dNLL +0.00  distinct 0.97  (50s)
+  U   alpha 0.2   hit 0.69  topic 0.57  dNLL +0.10  distinct 0.97  (75s)
+  U   alpha 0.3   hit 0.99  topic 0.90  dNLL +0.37  distinct 0.97  (100s)
+  U   alpha 0.5   hit 1.00  topic 0.97  dNLL +0.74  distinct 0.97  (129s)
+  U   alpha 0.75  hit 1.00  topic 0.98  dNLL +1.35  distinct 0.94  (167s)
+  U   alpha 1     hit 1.00  topic 0.99  dNLL +1.50  distinct 0.73  (192s)
+layer 20 U best: lexical 0.910 (a 0.3), semantic 0.833, implicit 0.035
+done

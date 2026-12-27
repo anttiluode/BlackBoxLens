@@ -8,7 +8,8 @@ Predictions were committed before each run ([PREDICTIONS.md](PREDICTIONS.md)). S
 1 of 3 as registered, plus half of a second. Stage 3 (live steering) failed 3 of 3 for Haufe and covariance: the
 plain J-lens vector steers about three times better than its Haufe pattern Sigma v. Stage 4 held 3 of 3: the
 forward-only regression lens W steers at 0.49 (layer 14) and 0.82 (layer 20) against the backprop lens's 0.70 and
-0.86, with no gradient anywhere.
+0.86, with no gradient anywhere. Stage 5 failed 3 of 3: the plain unembedding u, with the vocabulary mean removed
+and no fit at all, steers at 0.60 and 0.91, better than W at both layers and better than J at layer 20.
 
 ## The idea
 
@@ -196,6 +197,36 @@ pointing only 0.43 of the way to J. Implicit topic steering stays at chance for 
 So a usable control direction for a concept can be identified from passive recordings and the readout alone, with
 no gradient, in the layers where identification works.
 
+## Stage 5: the zero-cost baseline, plain unembedding u, beats W (and J at layer 20)
+
+Direction u_w minus its mean over the 2000 reference words, unit norm (M = I, no fit at all). Everything else as
+stages 3-4. Predictions committed before any steered generation (`ed7d749`).
+
+| best over alpha | lexical L14 | L20 | semantic L14 | L20 | whole-word lexical L14 | L20 |
+|---|---|---|---|---|---|---|
+| J (backprop) | **0.70** | 0.86 | **0.63** | 0.81 | **0.58** | 0.76 |
+| **U (plain unembedding)** | 0.60 | **0.91** | 0.56 | **0.83** | 0.47 | **0.79** |
+| W (forward fit) | 0.49 | 0.82 | 0.43 | 0.74 | 0.43 | 0.67 |
+| random | 0.01 | 0.03 | 0.05 | 0.08 | 0.01 | 0.03 |
+
+U1 (W >= U + 0.10 at layer 14): **fails**, 0.49 vs 0.60. U2 (W >= U + 0.05 at layer 20): **fails**, 0.82 vs 0.91.
+U3 (W semantic >= U + 0.10 at layer 14): **fails**, 0.43 vs 0.56. `steer_u/scores.json`, texts in
+`steer_u/generations.json`.
+
+| | cos(U dir, J dir) | cos(U dir, W dir) | top-8 coordinate share | word pairwise cos |
+|---|---|---|---|---|
+| layer 14 | 0.42 | 0.31 | 0.04 | 0.07 |
+| layer 20 | 0.73 | 0.56 | 0.04 | 0.07 |
+
+**Reading.** The vocabulary-mean subtraction is most of the work. Raw u points 0.13 / 0.49 of the way to J; with the
+shared "say a noun" component removed it points 0.42 / 0.73, closer to J than W gets (0.43 / 0.64). U is also the most
+word-specific direction tested (top-8 share 0.04, pairwise cos 0.07). For pushing single concrete words, the
+calibration in stage 4 does not earn its keep: J still wins in the middle of the network (0.70 vs 0.60 at layer 14),
+but no forward-only fit beat the free baseline at either layer. Stage 4's claim stands as stated (W is a usable
+control direction identified passively), but it is not the best cheap one. What W has that U lacks is a calibrated
+readout: W^T u . h_l is a prediction of the concept's logit contribution, with a known variance. Untested: whether W
+or U is better for multi-word style clouds.
+
 ## Limits
 
 - One model, 4096 passages, five lags. The ground truth for stage 2 is small (64 contexts) and noisy below block 9.
@@ -203,9 +234,6 @@ no gradient, in the layers where identification works.
   (`69f5536`), but its design is a response to stage-1 data.
 - The ridge floor in stage 2 spreads the bin 2-4 truth evenly over lags 2, 3, 4, an approximation.
 - No second-order (Hessian) terms.
-- Steering with the plain unembedding vector u (the logit lens, zero cost) was not measured. At layer 20 cos(u, uJ)
-  is already 0.49 against W's 0.64, so part of W's score there may come from the residual wire; at layer 14
-  (0.13 vs 0.43) less so. This is the first baseline to add.
 - Steering: one model, two layers, 24 words, greedy decoding, a model-judged topic score. Haufe with a whitened or
   outlier-trimmed Sigma was not tried.
 - Not done: identification with controlled excitation (shuffled or random input tokens, scored against Jacobians
@@ -219,6 +247,7 @@ python bbl.py && python analyse.py      # stage 1: ~5 min fit + ~5 min analysis,
 python fir.py                           # stage 2: ~75 min, resumable per layer
 python steer.py                         # stage 3: ~25 min (needs runs/regression_lens.pt from bbl.py for Sigma)
 python wsteer.py                        # stage 4: ~2 min fit + ~6 min steering (needs steer/ from stage 3)
+python usteer.py                        # stage 5: ~6 min (needs steer/ and steer_w/W.pt)
 ```
 Needs Qwen/Qwen3-1.7B and WikiText-103 in the Hugging Face cache, and MathematicalQualiaClaude2 and CoolingTheLens
 (with its `runs/lens_normal.pt`) next to this folder. Large tensors (`runs/*.pt`, `fir/*.pt`) are not committed.
