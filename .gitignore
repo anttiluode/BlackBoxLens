@@ -1,2 +1,3 @@
 runs*/*.pt
 __pycache__/
+fir*/*.pt

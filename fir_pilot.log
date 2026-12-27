@@ -1,0 +1,7 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   1%|1         | 4/311 [00:00<00:13, 22.47it/s]Loading weights:   2%|2         | 7/311 [00:00<00:15, 19.34it/s]Loading weights:   3%|2         | 9/311 [00:00<00:16, 18.50it/s]Loading weights:   4%|3         | 11/311 [00:00<00:17, 16.92it/s]Loading weights: 100%|##########| 311/311 [00:00<00:00, 445.70it/s]
+layers [9, 26] fold 0 passage 0/16  4s
+layers [9, 26] fold 1 passage 0/16  4s
+layer  9  bin0 lag0 0.118 lags 0.132 full 0.135 (floor 0.391, ceil 0.458) scale 2.84->2.05 | bin1 0.036 (floor 0.253, ceil 0.146) | bin2-4 0.026 (ceil 0.246) | cv R2 0.144 a 10
+layer 26  bin0 lag0 0.720 lags 0.536 full 0.528 (floor 0.570, ceil 0.992) scale 0.87->0.39 | bin1 0.079 (floor 0.101, ceil 0.856) | bin2-4 0.038 (ceil 0.949) | cv R2 0.398 a 1
+done
+exit 0

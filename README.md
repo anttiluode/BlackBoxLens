@@ -1,0 +1,126 @@
+# BlackBoxLens
+
+**Can the Jacobian lens be recovered from forward passes alone, the way HeadAsResonator recovered a skull's transfer
+function from recordings?** Qwen3-1.7B, frozen. Partly. Done naively the answer is no, and badly. Done as
+lag-resolved system identification, the black-box lens recovers the backprop lens in the late layers: cos 0.88 at
+block 24 and 0.95 at block 26, at the right scale. Mid layers recover about half of what the noise ceiling allows.
+Predictions were committed before each run ([PREDICTIONS.md](PREDICTIONS.md)). Stage 1 failed 4 of 4. Stage 2 held
+1 of 3 as registered, plus half of a second.
+
+## The idea
+
+The J-lens (Gurnee et al. 2026) is J_l = E[d h_L / d h_l], the context-averaged Jacobian of everything downstream
+of layer l. Stein's lemma says that if h_l were Gaussian, E[grad F(h)] = Cov(F(h), h) Cov(h)^{-1}: the average
+Jacobian **is** the least-squares regression matrix. In signal processing this is Bussgang's theorem. So a
+regression from recorded states to recorded outputs (no backprop, no weights) should approximate the J-lens,
+and where it doesn't, something non-Gaussian, nonlinear or confounded is going on.
+
+## Stage 1: naive regression lens, all four predictions fail
+
+Ridge regression of the J-lens target (the suffix sum over all later positions of h_L) on h_l. 2 x 2048 WikiText
+train passages, alpha by cross-fold prediction error. Compared with the 32-passage backprop J-lens of
+MathematicalQualiaClaude2 over 2000 words.
+
+| block | agree(W, J) | J split-half ceiling | W split-half | ridge floor | scale \|uW\|/\|uJ\| |
+|---|---|---|---|---|---|
+| 1 | -0.06 | 0.66 | 0.97 | 1.00 | 1217 |
+| 9 | 0.01 | 0.94 | 0.95 | 1.00 | 201 |
+| 17 | 0.09 | 0.99 | 0.93 | 1.00 | 140 |
+| 26 | 0.18 | 1.00 | 0.98 | 1.00 | 121 |
+
+P1 (late agreement >= 0.90): 0.16. P2 (beats the logit lens at 11/13 early layers): 1/13. P3 (whitening helps,
+20/28): 3/28. P4 (readout top-1 >= 0.50): 0.03. All fail (`stage1_results.json`).
+
+The regression lens is **stable** (its two halves agree at 0.93-0.98), the ridge floor is ~1.0 (a perfectly
+linear target through the same ridge comes back intact), yet it points elsewhere and is 50-1200x too long. That is
+the signature of confounding, not of noise or ridge: within a passage, h_{l,p} correlates with every later state
+that the suffix sum adds up (shared topic, shared context), so the regression credits h_p with up to 128
+positions' worth of effects. This is the trap Gemini flagged before the run.
+
+## Stage 2: lag-resolved system identification
+
+Output-centred multichannel FIR, HeadAsResonator in 2048 dimensions: h_{L,t} regressed jointly on
+[h_{l,t}, h_{l,t-1}, ..., h_{l,t-4}, mean(h_{l,1..t-5})]. Same-layer states at different positions are computed
+in parallel from layer l-1, so none causes another and conditioning on them is legitimate. Ground truth: the
+per-lag backprop lens of CoolingTheLens (256 words, 12 layers, lag bins 0 | 1 | 2-4), with its even/odd split as
+ceiling. Three variants from the same moments: lag0 (h_t only), lags (5 lags), full (5 lags + older mean).
+
+| block | lag 0: lag0 | lags | full | ceiling | ridge floor | scale (full) | lag 1 (full) | ceiling | lags 2-4 (full) | ceiling |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0.10 | 0.11 | 0.08 | 0.16 | 0.86 | 11.4 | 0.06 | 0.10 | 0.09 | 0.02 |
+| 4 | 0.15 | 0.17 | 0.14 | 0.23 | 0.74 | 6.5 | 0.04 | 0.07 | 0.04 | 0.07 |
+| 9 | 0.25 | 0.26 | 0.26 | 0.46 | 0.96 | 6.4 | 0.08 | 0.15 | 0.09 | 0.25 |
+| 13 | 0.40 | 0.37 | 0.36 | 0.68 | 0.94 | 4.7 | 0.20 | 0.35 | 0.22 | 0.54 |
+| 17 | 0.56 | 0.49 | 0.48 | 0.87 | 0.87 | 2.8 | 0.33 | 0.75 | 0.35 | 0.83 |
+| 21 | 0.76 | 0.76 | 0.68 | 0.96 | 0.87 | 1.3 | 0.37 | 0.78 | 0.36 | 0.88 |
+| 24 | 0.89 | 0.89 | 0.88 | 0.98 | 0.99 | 1.05 | 0.37 | 0.81 | 0.35 | 0.92 |
+| 26 | 0.95 | 0.95 | 0.95 | 0.99 | 1.00 | 0.96 | 0.40 | 0.86 | 0.38 | 0.95 |
+
+All 12 layers: `stage2_results.json`.
+
+| Prediction | Measured | |
+|---|---|---|
+| Q1: full lag-0 agreement >= 0.50 (median, blocks 9-26) **and** full beats lag0 at >= 5/6 | 0.58, but 1/6 | **fails** (first half holds) |
+| Q2: scale within [0.5, 2] at >= 5/6 | 3/6 (6.4, 4.7, 2.8, 1.3, 1.05, 0.96) | **fails** |
+| Q3: full lag-1 agreement >= 0.30 (median) | 0.35 | holds |
+
+### Skip-connection check (Gemini's, after the run)
+
+Both lenses contain the residual wire: J = I + E[grad f], so u J = u + (the learned part). The question is
+whether the black box recovers the learned part or only the wire. Same saved matrices, full variant, lag 0:
+
+| block | identity (logit lens) vs J | W vs J | **(uW - u) vs (uJ - u)** | ceiling for that | \|uJ - u\| / \|uJ\| |
+|---|---|---|---|---|---|
+| 9 | 0.14 | 0.26 | 0.23 | 0.47 | 1.01 |
+| 13 | 0.27 | 0.36 | 0.32 | 0.66 | 0.98 |
+| 17 | 0.37 | 0.48 | 0.42 | 0.86 | 0.94 |
+| 21 | 0.58 | 0.68 | 0.58 | 0.94 | 0.82 |
+| 24 | 0.67 | 0.88 | **0.81** | 0.97 | 0.75 |
+| 26 | 0.72 | 0.95 | **0.89** | 0.98 | 0.70 |
+
+W beats the identity at every layer, and with the wire subtracted it still recovers the downstream computation at
+0.81 and 0.89 in blocks 24 and 26 (83% and 90% of the ceiling). Mid layers recover about half of the ceiling, as
+before. The lag-1 and lag 2-4 numbers above have no wire in them at all (no skip connection crosses positions), so
+they are pure cross-token (attention) structure, recovered at 0.33-0.40. `skip_check.json`.
+
+## Reading
+
+- **The fix came from the target, not from the conditioning.** Moving from the suffix sum to the same-position
+  output h_{L,t} took block-26 agreement from 0.18 to 0.95 and the scale from 121x to 1.0x. Adding the earlier
+  lags and the older-state summary then did nothing, or slightly hurt (Q1's second half). So most of stage 1's
+  confound sits in the target (summing 128 correlated future outputs), and conditioning on five lags is too little
+  to remove the rest.
+- **Late layers: the black box recovers the Jacobian.** At blocks 24-26 the forward-only lens matches the backprop
+  lens at 0.88-0.95, against ceilings of 0.98-0.99, at scale 0.96-1.05, which is the Stein/Bussgang prediction
+  including the gain. That is a J-lens with no gradient, from recordings only.
+- **Mid layers: about half, and too long.** At blocks 9-17 agreement is 54-56% of the ceiling and the vectors are
+  2.8-6.4x too long. The ridge floor there is 0.87-0.96, so ridge bias explains little of the gap. What remains is
+  either real non-Gaussian / nonlinear structure (Stein's equality failing) or confounding the five lags did not
+  absorb. This run cannot tell which. The excess length suggests leftover confounding: a pure nonlinearity has no
+  reason to inflate the gain.
+- **Lag 1 plateaus at ~0.37.** From block 17 on, the lag-1 channel is recovered at 0.33-0.40 while its ceiling
+  rises to 0.75-0.86. x_t and x_{t-1} are strongly correlated, so their effects are hard to separate by
+  regression: the classic colored-input problem of FIR identification. That is exactly the previous-token
+  (clock) channel of ClockToContent and CoolingTheLens, so the black box sees "now" well and "just before"
+  poorly.
+- **Early layers say nothing.** The ground truth itself is noise there (ceilings 0.10-0.27 at blocks 0-6, from
+  64 contexts at two output positions).
+
+## Limits
+
+- One model, 4096 passages, five lags. The ground truth for stage 2 is small (64 contexts) and noisy below block 9.
+- Stage 2 was designed after seeing the stage-1 pilot. Its predictions were committed before its own run
+  (`69f5536`), but its design is a response to stage-1 data.
+- The ridge floor in stage 2 spreads the bin 2-4 truth evenly over lags 2, 3, 4, an approximation.
+- No second-order (Hessian) terms, no Haufe steering test. Both were deliberately left out of this repo.
+
+## Run
+
+```
+python bbl.py && python analyse.py      # stage 1: ~5 min fit + ~5 min analysis, RTX 3060
+python fir.py                           # stage 2: ~75 min, resumable per layer
+```
+Needs Qwen/Qwen3-1.7B and WikiText-103 in the Hugging Face cache, and MathematicalQualiaClaude2 and CoolingTheLens
+(with its `runs/lens_normal.pt`) next to this folder. Large tensors (`runs/*.pt`, `fir/*.pt`) are not committed.
+
+Antti Luode with Claude (Opus 5.5), 27 December 2026. Gemini reviewed the plan before the run (traps A-C). MIT License.

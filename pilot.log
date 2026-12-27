@@ -1,0 +1,34 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   1%|          | 3/311 [00:00<00:10, 28.21it/s]Loading weights:   2%|1         | 6/311 [00:00<00:13, 21.80it/s]Loading weights:   3%|2         | 9/311 [00:00<00:14, 21.09it/s]Loading weights:   5%|4         | 14/311 [00:00<00:09, 30.17it/s]Loading weights:   6%|5         | 18/311 [00:00<00:11, 24.97it/s]Loading weights: 100%|##########| 311/311 [00:00<00:00, 425.89it/s]
+96 passages tokenised in 29s
+fold 0 passage 0/32  1s
+fold 1 passage 0/32  2s
+accumulation done in 3s
+layer  0  alpha 100  cross-fold R2 -0.002   (8s)
+layer  1  alpha 1  cross-fold R2 0.131   (15s)
+layer  2  alpha 0.1  cross-fold R2 0.367   (21s)
+layer  3  alpha 0.1  cross-fold R2 0.390   (28s)
+layer  4  alpha 1  cross-fold R2 0.360   (34s)
+layer  5  alpha 1  cross-fold R2 0.393   (41s)
+layer  6  alpha 1  cross-fold R2 0.435   (47s)
+layer  7  alpha 1  cross-fold R2 0.444   (53s)
+layer  8  alpha 1  cross-fold R2 0.426   (60s)
+layer  9  alpha 1  cross-fold R2 0.441   (66s)
+layer 10  alpha 1  cross-fold R2 0.428   (72s)
+layer 11  alpha 1  cross-fold R2 0.485   (79s)
+layer 12  alpha 1  cross-fold R2 0.476   (85s)
+layer 13  alpha 1  cross-fold R2 0.491   (91s)
+layer 14  alpha 1  cross-fold R2 0.500   (97s)
+layer 15  alpha 1  cross-fold R2 0.500   (104s)
+layer 16  alpha 1  cross-fold R2 0.489   (110s)
+layer 17  alpha 1  cross-fold R2 0.496   (116s)
+layer 18  alpha 1  cross-fold R2 0.494   (123s)
+layer 19  alpha 1  cross-fold R2 0.477   (129s)
+layer 20  alpha 1  cross-fold R2 0.457   (135s)
+layer 21  alpha 1  cross-fold R2 0.422   (141s)
+layer 22  alpha 1  cross-fold R2 0.388   (148s)
+layer 23  alpha 1  cross-fold R2 0.368   (154s)
+layer 24  alpha 1  cross-fold R2 0.332   (160s)
+layer 25  alpha 1  cross-fold R2 0.346   (167s)
+layer 26  alpha 1  cross-fold R2 0.339   (173s)
+layer 27  alpha 1  cross-fold R2 0.315   (179s)
+saved D:\anttiluode\BlackBoxLens\runs_pilot
