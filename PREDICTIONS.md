@@ -113,3 +113,19 @@ chance with only 4 candidates.
 - **H2 (semantic field, Gemini).** Implicit: HJ >= J + 0.05 and COV >= J + 0.05, and both >= RND + 0.05.
 - **H3 (pure covariance).** COV semantic >= J semantic.
 - **H0 (sanity).** J lexical >= RND lexical + 0.30.
+
+## Stage 4: steering with the regression lens W (after fitting W, before any steered generation)
+
+W_l = Cov(h_{L,t}, h_{l,t}) (Sigma_l + lambda I)^{-1}, same position, t >= 16, 2 x 1024 WikiText train passages,
+ridge alpha by cross-fold R2 (layer 14: 0.1, R2 0.39; layer 20: 0.01, R2 0.55). Direction u W, minus its mean over
+2000 reference words, unit norm. Everything else exactly as stage 3 (words, prompts, alphas, push scale, decoding,
+scores). J / HJ / COV / RND numbers are taken from the stage-3 run.
+
+Seen before writing this (diagnostics only): median cos(W dir, J dir) 0.43 at layer 14, 0.64 at layer 20; top-8
+coordinate share 0.10 / 0.09 (J 0.09 / 0.07, COV 0.34 / 0.29); word pairwise cos 0.19 / 0.15.
+
+**Predictions, layer 14 (registered substring scores, best over alpha):**
+- **W1 (whitening matters for control).** W lexical >= COV lexical + 0.10 (COV: 0.076).
+- **W2 (passive identification gives a usable control direction).** W lexical >= 0.5 x J lexical (J: 0.701).
+- **W3.** W semantic >= HJ semantic (HJ: 0.243).
+Layer 20 reported with the same rules (J 0.861 / COV 0.167 lexical), plus whole-word and held-out-strength checks.

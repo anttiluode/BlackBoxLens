@@ -1,0 +1,3 @@
+fit done in 98s: layer 14 alpha 0.1 R2 0.391, layer 20 alpha 0.01 R2 0.547
+layer 14: cos_W_J 0.429, cos_W_COV 0.447, cos_COV_J 0.259, top8_W 0.098, pairwise_W 0.194
+layer 20: cos_W_J 0.640, cos_W_COV 0.353, cos_COV_J 0.273, top8_W 0.085, pairwise_W 0.151
