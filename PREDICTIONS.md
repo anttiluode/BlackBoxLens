@@ -59,3 +59,34 @@ are not Gaussian, and the regressor h_{l,p} is correlated with its neighbours h_
   absorbs part of the neighbours' effect. If agreement is poor in early layers, that is the first suspect; the
   follow-up would be a joint regression on (h_{l,p}, h_{l,p-1}). Not run here.
 - **No Hessian (trap C).** Second-order terms are out of scope for this repo.
+
+## Stage 2: lag-resolved system identification (written after the pilot, before the full run of stage 1 finished)
+
+**Why.** The stage-1 pilot (32 passages per fold, plumbing only) gave agreement(W, J) of about 0.1 even at the last
+layers and |uW|/|uJ| of 27-600x, with the ridge floor at about 0.8. Ridge is not the cause. The magnitude points
+at trap A: within a passage, x_{l,p} correlates with every later state that the suffix-sum target adds up, so
+the regression credits x_p with up to 128 positions' worth of effects. Stage 1 still runs in full and is scored
+exactly as registered.
+
+**Design.** Output-centred multichannel FIR regression, as in HeadAsResonator but d-dimensional:
+z_t = h_{L,t} regressed jointly on r_t = [x_{l,t}, x_{l,t-1}, ..., x_{l,t-4}, m_{l,t}], where
+m_{l,t} = mean of x_{l,s} over 1 <= s <= t-5 (a summary of everything older, to absorb the slow passage-level
+component). Same 2 x 2048 WikiText train passages, t in [16, 143]. Features standardised, ridge alpha chosen per
+layer and per variant by cross-fold prediction error. Same-layer states at different positions are not causes of
+each other (they are computed in parallel from layer l-1), so conditioning on them is legitimate: under a
+Gaussian/Stein reading the coefficient block B_tau is the average partial effect of x_{t-tau} on h_{L,t}.
+
+**Ground truth.** CoolingTheLens `runs/lens_normal.pt` (backprop, normal model): for 256 words at layers
+0,1,2,3,4,6,9,13,17,21,24,26, the lens summed over lag bins 0 | 1 | 2-4 (and longer bins, not compared here).
+Ceiling = cos between its even-passage half and odd-passage half.
+Compared: u B_0 vs bin 0; u B_1 vs bin 1; u (B_2 + B_3 + B_4) vs bin 2-4. Median cos over the 256 words.
+
+**Variants (from the same accumulated moments).** lag0 (x_t only), lags (x_t ... x_{t-4}), full (lags + m).
+
+**Predictions.**
+- **Q1.** Full-variant bin-0 agreement >= 0.50 at layers 9, 13, 17, 21, 24, 26 (median over those six), and
+  full beats lag0 at >= 5 of those 6 layers.
+- **Q2.** Full-variant scale |u B_0| / |bin 0 per context| is within [0.5, 2] (median) at >= 5 of those 6 layers.
+- **Q3.** Full-variant bin-1 agreement >= 0.30, median over those six layers.
+- Descriptive: ridge floor per layer (same ridge on a linear target built from the ground-truth bins, with bin
+  2-4 split evenly across lags 2, 3, 4), all 12 layers, early layers.
