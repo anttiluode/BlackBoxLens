@@ -1,0 +1,123 @@
+clean model correct on 19/20 prompts: spider, ant, sheep, chicken, bicycle, France, Italy, China, England, India, France, Italy, Egypt, Spain, Japan, banana, France, Australia, Egypt
+U L12 swap x 1     flip 0.00  leak 0.00  flip&noleak 0.00  margin shift +0.00
+U L12 swap x 2     flip 0.00  leak 0.00  flip&noleak 0.00  margin shift +0.06
+U L12 swap x 4     flip 0.00  leak 0.00  flip&noleak 0.00  margin shift +0.25
+U L12 swap x 8     flip 0.05  leak 0.00  flip&noleak 0.05  margin shift +1.24
+U L12 swap x 16    flip 0.58  leak 0.00  flip&noleak 0.58  margin shift +3.31
+U L12 swap x 32    flip 0.63  leak 0.00  flip&noleak 0.63  margin shift +6.94
+U L12 add  x 0.1   flip 0.00  leak 0.00  flip&noleak 0.00  margin shift +0.13
+U L12 add  x 0.2   flip 0.00  leak 0.00  flip&noleak 0.00  margin shift +0.38
+U L12 add  x 0.3   flip 0.05  leak 0.00  flip&noleak 0.05  margin shift +0.69
+U L12 add  x 0.5   flip 0.26  leak 0.00  flip&noleak 0.26  margin shift +1.90
+U L12 add  x 0.75  flip 0.37  leak 0.00  flip&noleak 0.37  margin shift +5.24
+U L12 add  x 1     flip 0.58  leak 0.11  flip&noleak 0.58  margin shift +7.12
+U L16 swap x 1     flip 0.00  leak 0.00  flip&noleak 0.00  margin shift +0.19
+U L16 swap x 2     flip 0.00  leak 0.00  flip&noleak 0.00  margin shift +0.35
+U L16 swap x 4     flip 0.00  leak 0.00  flip&noleak 0.00  margin shift +0.69
+U L16 swap x 8     flip 0.26  leak 0.00  flip&noleak 0.26  margin shift +3.31
+U L16 swap x 16    flip 0.58  leak 0.00  flip&noleak 0.58  margin shift +12.38
+U L16 swap x 32    flip 0.89  leak 0.00  flip&noleak 0.89  margin shift +15.72
+U L16 add  x 0.1   flip 0.00  leak 0.00  flip&noleak 0.00  margin shift +0.25
+U L16 add  x 0.2   flip 0.00  leak 0.00  flip&noleak 0.00  margin shift +0.56
+U L16 add  x 0.3   flip 0.00  leak 0.00  flip&noleak 0.00  margin shift +1.19
+U L16 add  x 0.5   flip 0.21  leak 0.00  flip&noleak 0.21  margin shift +3.88
+U L16 add  x 0.75  flip 0.37  leak 0.00  flip&noleak 0.37  margin shift +6.94
+U L16 add  x 1     flip 0.53  leak 0.00  flip&noleak 0.53  margin shift +8.12
+U L20 swap x 1     flip 0.00  leak 0.00  flip&noleak 0.00  margin shift +0.19
+U L20 swap x 2     flip 0.00  leak 0.00  flip&noleak 0.00  margin shift +0.44
+U L20 swap x 4     flip 0.00  leak 0.00  flip&noleak 0.00  margin shift +1.13
+U L20 swap x 8     flip 0.26  leak 0.00  flip&noleak 0.26  margin shift +4.12
+U L20 swap x 16    flip 0.63  leak 0.00  flip&noleak 0.63  margin shift +14.69
+U L20 swap x 32    flip 0.84  leak 0.00  flip&noleak 0.84  margin shift +19.50
+U L20 add  x 0.1   flip 0.00  leak 0.00  flip&noleak 0.00  margin shift +0.50
+U L20 add  x 0.2   flip 0.00  leak 0.00  flip&noleak 0.00  margin shift +1.31
+U L20 add  x 0.3   flip 0.00  leak 0.00  flip&noleak 0.00  margin shift +2.87
+U L20 add  x 0.5   flip 0.42  leak 0.00  flip&noleak 0.42  margin shift +7.37
+U L20 add  x 0.75  flip 0.68  leak 0.00  flip&noleak 0.68  margin shift +10.06
+U L20 add  x 1     flip 0.68  leak 0.21  flip&noleak 0.63  margin shift +10.75
+U L24 swap x 1     flip 0.00  leak 0.00  flip&noleak 0.00  margin shift +0.44
+U L24 swap x 2     flip 0.00  leak 0.00  flip&noleak 0.00  margin shift +1.13
+U L24 swap x 4     flip 0.11  leak 0.00  flip&noleak 0.11  margin shift +3.31
+U L24 swap x 8     flip 0.68  leak 0.00  flip&noleak 0.68  margin shift +11.06
+U L24 swap x 16    flip 0.79  leak 0.00  flip&noleak 0.79  margin shift +19.19
+U L24 swap x 32    flip 0.79  leak 0.05  flip&noleak 0.74  margin shift +20.50
+U L24 add  x 0.1   flip 0.00  leak 0.00  flip&noleak 0.00  margin shift +1.44
+U L24 add  x 0.2   flip 0.11  leak 0.00  flip&noleak 0.11  margin shift +4.50
+U L24 add  x 0.3   flip 0.42  leak 0.00  flip&noleak 0.42  margin shift +6.38
+U L24 add  x 0.5   flip 0.74  leak 0.16  flip&noleak 0.68  margin shift +10.00
+U L24 add  x 0.75  flip 0.79  leak 0.53  flip&noleak 0.42  margin shift +11.56
+U L24 add  x 1     flip 0.37  leak 0.84  flip&noleak 0.05  margin shift +12.75
+U L28 swap x 1     flip 0.00  leak 0.00  flip&noleak 0.00  margin shift +1.31
+U L28 swap x 2     flip 0.00  leak 0.00  flip&noleak 0.00  margin shift +3.25
+U L28 swap x 4     flip 0.68  leak 0.00  flip&noleak 0.68  margin shift +12.94
+U L28 swap x 8     flip 0.79  leak 0.00  flip&noleak 0.79  margin shift +21.41
+U L28 swap x 16    flip 0.68  leak 0.32  flip&noleak 0.53  margin shift +21.39
+U L28 swap x 32    flip 0.32  leak 0.68  flip&noleak 0.21  margin shift +21.28
+U L28 add  x 0.1   flip 0.05  leak 0.00  flip&noleak 0.05  margin shift +3.06
+U L28 add  x 0.2   flip 0.26  leak 0.21  flip&noleak 0.26  margin shift +6.31
+U L28 add  x 0.3   flip 0.58  leak 0.47  flip&noleak 0.37  margin shift +7.69
+U L28 add  x 0.5   flip 0.53  leak 0.79  flip&noleak 0.16  margin shift +10.06
+U L28 add  x 0.75  flip 0.16  leak 0.79  flip&noleak 0.11  margin shift +11.53
+U L28 add  x 1     flip 0.11  leak 0.84  flip&noleak 0.05  margin shift +12.39
+U L32 swap x 1     flip 0.05  leak 0.00  flip&noleak 0.05  margin shift +2.94
+U L32 swap x 2     flip 0.47  leak 0.00  flip&noleak 0.47  margin shift +8.12
+U L32 swap x 4     flip 0.79  leak 0.16  flip&noleak 0.63  margin shift +16.62
+U L32 swap x 8     flip 0.68  leak 0.42  flip&noleak 0.42  margin shift +21.19
+U L32 swap x 16    flip 0.21  leak 0.68  flip&noleak 0.16  margin shift +21.83
+U L32 swap x 32    flip 0.11  leak 0.84  flip&noleak 0.05  margin shift +22.29
+U L32 add  x 0.1   flip 0.05  leak 0.16  flip&noleak 0.05  margin shift +4.81
+U L32 add  x 0.2   flip 0.26  leak 0.47  flip&noleak 0.26  margin shift +7.50
+U L32 add  x 0.3   flip 0.42  leak 0.74  flip&noleak 0.11  margin shift +8.44
+U L32 add  x 0.5   flip 0.32  leak 0.79  flip&noleak 0.11  margin shift +9.19
+U L32 add  x 0.75  flip 0.16  leak 0.89  flip&noleak 0.11  margin shift +9.69
+U L32 add  x 1     flip 0.11  leak 0.89  flip&noleak 0.11  margin shift +9.12
+W L20 swap x 1     flip 0.00  leak 0.00  flip&noleak 0.00  margin shift +0.25
+W L20 swap x 2     flip 0.00  leak 0.00  flip&noleak 0.00  margin shift +0.56
+W L20 swap x 4     flip 0.11  leak 0.00  flip&noleak 0.11  margin shift +2.00
+W L20 swap x 8     flip 0.47  leak 0.00  flip&noleak 0.47  margin shift +8.00
+W L20 swap x 16    flip 0.79  leak 0.05  flip&noleak 0.74  margin shift +16.12
+W L20 swap x 32    flip 0.79  leak 0.05  flip&noleak 0.79  margin shift +17.77
+W L20 add  x 0.1   flip 0.00  leak 0.00  flip&noleak 0.00  margin shift +0.76
+W L20 add  x 0.2   flip 0.00  leak 0.00  flip&noleak 0.00  margin shift +1.87
+W L20 add  x 0.3   flip 0.16  leak 0.00  flip&noleak 0.16  margin shift +3.44
+W L20 add  x 0.5   flip 0.21  leak 0.00  flip&noleak 0.21  margin shift +6.06
+W L20 add  x 0.75  flip 0.32  leak 0.00  flip&noleak 0.32  margin shift +7.94
+W L20 add  x 1     flip 0.37  leak 0.05  flip&noleak 0.37  margin shift +8.50
+W L28 swap x 1     flip 0.00  leak 0.00  flip&noleak 0.00  margin shift +1.25
+W L28 swap x 2     flip 0.11  leak 0.00  flip&noleak 0.11  margin shift +3.63
+W L28 swap x 4     flip 0.74  leak 0.00  flip&noleak 0.74  margin shift +14.00
+W L28 swap x 8     flip 0.84  leak 0.00  flip&noleak 0.84  margin shift +20.19
+W L28 swap x 16    flip 0.68  leak 0.21  flip&noleak 0.63  margin shift +24.55
+W L28 swap x 32    flip 0.32  leak 0.63  flip&noleak 0.26  margin shift +26.00
+W L28 add  x 0.1   flip 0.00  leak 0.00  flip&noleak 0.00  margin shift +3.25
+W L28 add  x 0.2   flip 0.11  leak 0.00  flip&noleak 0.11  margin shift +6.25
+W L28 add  x 0.3   flip 0.53  leak 0.05  flip&noleak 0.53  margin shift +8.25
+W L28 add  x 0.5   flip 0.74  leak 0.37  flip&noleak 0.47  margin shift +9.38
+W L28 add  x 0.75  flip 0.42  leak 0.84  flip&noleak 0.11  margin shift +9.69
+W L28 add  x 1     flip 0.16  leak 0.89  flip&noleak 0.05  margin shift +10.44
+paper arm: clean greedy answer correct on 16/20; log-prob criterion set 19
+paper U L20     a 1  flip 0.00  leak 0.00  flip&noleak 0.00  top-1 0.00  margin shift +0.12  | spider: '8. what'
+paper U L20     a 2  flip 0.00  leak 0.00  flip&noleak 0.00  top-1 0.00  margin shift +0.34  | spider: '8. what'
+paper U L20     a 4  flip 0.00  leak 0.00  flip&noleak 0.00  top-1 0.00  margin shift +0.87  | spider: '8. what'
+paper U L20     a 8  flip 0.32  leak 0.00  flip&noleak 0.32  top-1 0.25  margin shift +4.50  | spider: '8. what'
+paper U L28     a 1  flip 0.00  leak 0.00  flip&noleak 0.00  top-1 0.00  margin shift +1.12  | spider: '8. what'
+paper U L28     a 2  flip 0.05  leak 0.00  flip&noleak 0.05  top-1 0.06  margin shift +2.94  | spider: '8. what'
+paper U L28     a 4  flip 0.58  leak 0.00  flip&noleak 0.58  top-1 0.38  margin shift +10.13  | spider: '4. what'
+paper U L28     a 8  flip 0.74  leak 0.05  flip&noleak 0.68  top-1 0.38  margin shift +15.56  | spider: '2 more than'
+paper W L20     a 1  flip 0.00  leak 0.00  flip&noleak 0.00  top-1 0.00  margin shift +0.31  | spider: '8. what'
+paper W L20     a 2  flip 0.00  leak 0.00  flip&noleak 0.00  top-1 0.00  margin shift +1.06  | spider: '8. what'
+paper W L20     a 4  flip 0.26  leak 0.00  flip&noleak 0.26  top-1 0.19  margin shift +4.88  | spider: '2 more than'
+paper W L20     a 8  flip 0.68  leak 0.00  flip&noleak 0.68  top-1 0.50  margin shift +15.56  | spider: '2 more than'
+paper W L28     a 1  flip 0.00  leak 0.00  flip&noleak 0.00  top-1 0.00  margin shift +2.31  | spider: '8. what'
+paper W L28     a 2  flip 0.47  leak 0.00  flip&noleak 0.47  top-1 0.31  margin shift +7.37  | spider: '4. what'
+paper W L28     a 4  flip 0.68  leak 0.00  flip&noleak 0.68  top-1 0.44  margin shift +16.37  | spider: '4. what'
+paper W L28     a 8  flip 0.68  leak 0.16  flip&noleak 0.58  top-1 0.38  margin shift +20.53  | spider: '2 more than'
+paper U L12-20  a 1  flip 0.00  leak 0.00  flip&noleak 0.00  top-1 0.00  margin shift +0.12  | spider: '8. what'
+paper U L12-20  a 2  flip 0.00  leak 0.74  flip&noleak 0.00  top-1 0.06  margin shift +13.55  | spider: '( spider  spider'
+paper U L12-20  a 4  flip 0.00  leak 0.68  flip&noleak 0.00  top-1 0.06  margin shift +75.31  | spider: 'spider ant ant ant'
+paper U L12-20  a 8  flip 0.00  leak 0.68  flip&noleak 0.00  top-1 0.06  margin shift +75.31  | spider: 'spider ant ant ant'
+paper U L20-28  a 1  flip 0.00  leak 0.00  flip&noleak 0.00  top-1 0.00  margin shift +0.69  | spider: '8. what'
+paper U L20-28  a 2  flip 0.00  leak 0.79  flip&noleak 0.00  top-1 0.06  margin shift +34.62  | spider: 'spider spider spider spider'
+paper U L20-28  a 4  flip 0.00  leak 0.79  flip&noleak 0.00  top-1 0.06  margin shift +73.12  | spider: 'spider spider spider spider'
+paper U L20-28  a 8  flip 0.00  leak 0.79  flip&noleak 0.00  top-1 0.00  margin shift +73.12  | spider: 'spider spider spider spider'
+done

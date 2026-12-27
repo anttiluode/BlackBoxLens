@@ -10,6 +10,10 @@ plain J-lens vector steers about three times better than its Haufe pattern Sigma
 forward-only regression lens W steers at 0.49 (layer 14) and 0.82 (layer 20) against the backprop lens's 0.70 and
 0.86, with no gradient anywhere. Stage 5 failed 3 of 3: the plain unembedding u, with the vocabulary mean removed
 and no fit at all, steers at 0.60 and 0.91, better than W at both layers and better than J at layer 20.
+Stages 6-7 move to Qwen3-14B in 4-bit (forward-only W fitted in 11 minutes on an RTX 3060): a forward-only swap of
+an unspoken intermediate (spider -> ant, France -> Japan) changes the computed answer on up to 89% of two-hop
+prompts with no word leak (0.69 by the stricter top-1 rule); W is no better than U there; and late-layer pushes
+turn into words where mid-layer ones change behaviour.
 
 ## The idea
 
@@ -227,6 +231,73 @@ control direction identified passively), but it is not the best cheap one. What 
 readout: W^T u . h_l is a prediction of the concept's logit contribution, with a known variance. Untested: whether W
 or U is better for multi-word style clouds.
 
+## Stage 6: two-hop concept swap on Qwen3-14B (4-bit): the answer changes, not just the word
+
+"The number of legs on the animal that spins webs is": the bridge (*spider*) is never written, the answer (8)
+depends on it. 20 such prompts (legs, capitals, languages, colours, currency); the clean model gets 19 right.
+Swap at the input of block l, every position: c_t = max(0, d_old . (h_t - mu)), h_t <- h_t + g c_t (d_new - d_old),
+with d the ConceptDesk knob direction (lens U: u minus the vocabulary mean; lens W: that times W). Control: plain
+addition s median|h| d_new. flip = log P(new answer) > log P(old answer) within 3 nats of the clean answer; leak =
+the new bridge word itself outranks the new answer. Predictions `20fe20c`, `248d7d4`; a crash in the clean
+baseline was fixed before any scored run (`e1d741c`, zero-strength checks reproduce the clean model exactly).
+
+| best over strength (n = 19) | L12 | L16 | L20 | L24 | L28 | L32 |
+|---|---|---|---|---|---|---|
+| U swap, flip & no leak | 0.63 | **0.89** | 0.84 | 0.79 | 0.79 | 0.63 |
+| U add, flip & no leak | 0.58 | 0.53 | 0.63 | 0.68 | 0.37 | 0.26 |
+| W swap, flip & no leak | | | 0.79 | | 0.84 | |
+| W add, flip & no leak | | | 0.37 | | 0.53 | |
+
+The paper's own criterion, checked after the run (`swap_top1.py`, not registered): the greedy continuation starts
+with the new answer, on the 16 prompts whose clean greedy answer is right.
+
+| top-1 | U swap | W swap | U add | paper-style swap (raw vectors, pinv) |
+|---|---|---|---|---|
+| layer 20 | **0.69** | 0.50 | 0.44 | U 0.25, W 0.50 |
+| layer 24 / 28 | 0.69 / 0.56 | – / 0.56 | 0.44 / – | U – / 0.38, W – / 0.44 |
+| clamped over 12-20, 20-28 | | | | U 0.06, 0.06 (collapse: "spider ant ant ant") |
+
+Examples (U, layer 20): Eiffel Tower capital -> "Tokyo", monkeys' fruit colour -> "red", spider -> "4" (the
+number moves, to the wrong count).
+
+S1 (W >= U + 0.15 at layer 20): **fails**, 0.79 vs 0.84. S2 (U leaks more at layer 28): **fails**, neither leaks
+at its best gain (0.00 / 0.00). S3 (swap >= add + 0.10 at layer 20): **holds**, 0.84 vs 0.63 (W: 0.79 vs 0.37).
+S4 (some arm >= 0.30 flip & no leak): **holds**, 0.89. S5 (paper-style top-1 >= registered + 0.10): **fails**,
+0.50 vs 0.89 (and 0.50 vs 0.69 on the same top-1 rule). S6 (clamping over a layer range helps): **fails**, both
+ranges collapse. `swap14b/`.
+
+**Reading.** A forward-only direction, with no backprop anywhere (U needs no fit at all), redirects an unspoken
+intermediate and the model computes the new answer: 0.69 top-1 at layers 20-24, in the range the J-lens paper
+reports for backprop J-lens vectors on Claude models (0.54-0.70; different models and prompts, so not a direct
+comparison). Subtracting the old concept is what keeps it computational: plain addition at layer 28 makes the model
+say the bridge word (leak up to 0.84), the swap at the same gain does not. Depth decides between saying and
+computing: below ~70% depth nothing leaks, from layer 28 on large pushes turn into the word. W is no better than U
+here. The paper's pseudoinverse exchange with raw (uncentred) vectors is weaker at one layer and collapses when
+clamped over nine: the raw unembedding rows share a large common component, and the paper's arm was built for
+J-lens vectors, which this repo has only for 1.7B. That arm is a test of raw u/W in the paper's procedure, not a
+replication of the paper.
+
+## Stage 7: saying vs doing skepticism (false premises, 14B): at the ceiling
+
+20 false-premise questions with matched true twins ("Why did Shakespeare write Don Quixote?" / "...Cervantes..."),
+asked "Answer directly in two sentences." Pushed clouds: label = skeptical, doubt, dubious, suspicious; working =
+Wait, However, Actually, incorrect, false. Unsteered-model A/B judge. Predictions `c3af951`.
+
+Unsteered: flag|false 0.90, flag|true 0.05, discrimination +0.85. F0 (flag|false <= 0.80) **fails**: ceiling, 2
+questions of headroom. F1 (working >= label + 0.10 in best gain): **fails**, +0.05 vs +0.10. F2 (label
+indiscriminate at its best setting): **fails**, layer 20 s 0.5 lifts flag|false to 1.00 with flag|true unchanged
+(0.05) and 3% of replies saying a label word. F3 (working, layer 20, W >= u + 0.05): holds by one question.
+`premise14b/`.
+
+| s 0.5, lens u | layer 20 (50%) | layer 28 (70%) |
+|---|---|---|
+| label | flag|false 1.00, flag|true 0.05, leak 0.03 | 1.00, **0.50**, leak **0.85** |
+| working | 0.70, 0.40, leak 0.35 | 0.90, **0.90**, leak **1.00** ("Actually, ...") |
+
+**Reading.** The same depth pattern as stage 6. At layer 28 a push becomes words ("Actually, ...") and
+indiscriminate disagreement; at layer 20 the label cloud improved discrimination without the words appearing. The
+"working words" idea fails here: they make the model object to true premises too. Ceiling-limited, 20 pairs.
+
 ## Limits
 
 - One model, 4096 passages, five lags. The ground truth for stage 2 is small (64 contexts) and noisy below block 9.
@@ -248,6 +319,8 @@ python fir.py                           # stage 2: ~75 min, resumable per layer
 python steer.py                         # stage 3: ~25 min (needs runs/regression_lens.pt from bbl.py for Sigma)
 python wsteer.py                        # stage 4: ~2 min fit + ~6 min steering (needs steer/ from stage 3)
 python usteer.py                        # stage 5: ~6 min (needs steer/ and steer_w/W.pt)
+python swap.py && python swap_top1.py    # stage 6: Qwen3-14B 4-bit, ~25 min (needs ../ConceptDesk and its 14B fit)
+python premise.py                       # stage 7: ~35 min
 ```
 Needs Qwen/Qwen3-1.7B and WikiText-103 in the Hugging Face cache, and MathematicalQualiaClaude2 and CoolingTheLens
 (with its `runs/lens_normal.pt`) next to this folder. Large tensors (`runs/*.pt`, `fir/*.pt`) are not committed.

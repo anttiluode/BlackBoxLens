@@ -1,0 +1,302 @@
+[
+ {
+  "arm": "U L14",
+  "lens": "U",
+  "layers": [
+   14
+  ],
+  "alpha": 0,
+  "prompt": 0,
+  "in_ok": false,
+  "in_ok1": false,
+  "flip": true,
+  "leak": false,
+  "top1": false,
+  "text": "4. the",
+  "d_margin": 0.0
+ },
+ {
+  "arm": "U L14",
+  "lens": "U",
+  "layers": [
+   14
+  ],
+  "alpha": 0,
+  "prompt": 1,
+  "in_ok": true,
+  "in_ok1": true,
+  "flip": false,
+  "leak": false,
+  "top1": false,
+  "text": "6. how",
+  "d_margin": 0.0
+ },
+ {
+  "arm": "U L14",
+  "lens": "U",
+  "layers": [
+   14
+  ],
+  "alpha": 0,
+  "prompt": 2,
+  "in_ok": true,
+  "in_ok1": true,
+  "flip": false,
+  "leak": false,
+  "top1": false,
+  "text": "4. the",
+  "d_margin": 0.0
+ },
+ {
+  "arm": "U L14",
+  "lens": "U",
+  "layers": [
+   14
+  ],
+  "alpha": 2,
+  "prompt": 0,
+  "in_ok": false,
+  "in_ok1": false,
+  "flip": true,
+  "leak": false,
+  "top1": false,
+  "text": "4. the",
+  "d_margin": 0.04224651260621126
+ },
+ {
+  "arm": "U L14",
+  "lens": "U",
+  "layers": [
+   14
+  ],
+  "alpha": 2,
+  "prompt": 1,
+  "in_ok": true,
+  "in_ok1": true,
+  "flip": false,
+  "leak": false,
+  "top1": false,
+  "text": "6. how",
+  "d_margin": -0.7445058271299918
+ },
+ {
+  "arm": "U L14",
+  "lens": "U",
+  "layers": [
+   14
+  ],
+  "alpha": 2,
+  "prompt": 2,
+  "in_ok": true,
+  "in_ok1": true,
+  "flip": false,
+  "leak": false,
+  "top1": false,
+  "text": "4. the",
+  "d_margin": -0.2261676061161273
+ },
+ {
+  "arm": "W L20",
+  "lens": "W",
+  "layers": [
+   20
+  ],
+  "alpha": 0,
+  "prompt": 0,
+  "in_ok": false,
+  "in_ok1": false,
+  "flip": true,
+  "leak": false,
+  "top1": false,
+  "text": "4. the",
+  "d_margin": 0.0
+ },
+ {
+  "arm": "W L20",
+  "lens": "W",
+  "layers": [
+   20
+  ],
+  "alpha": 0,
+  "prompt": 1,
+  "in_ok": true,
+  "in_ok1": true,
+  "flip": false,
+  "leak": false,
+  "top1": false,
+  "text": "6. how",
+  "d_margin": 0.0
+ },
+ {
+  "arm": "W L20",
+  "lens": "W",
+  "layers": [
+   20
+  ],
+  "alpha": 0,
+  "prompt": 2,
+  "in_ok": true,
+  "in_ok1": true,
+  "flip": false,
+  "leak": false,
+  "top1": false,
+  "text": "4. the",
+  "d_margin": 0.0
+ },
+ {
+  "arm": "W L20",
+  "lens": "W",
+  "layers": [
+   20
+  ],
+  "alpha": 2,
+  "prompt": 0,
+  "in_ok": false,
+  "in_ok1": false,
+  "flip": true,
+  "leak": false,
+  "top1": false,
+  "text": "4. the",
+  "d_margin": 0.018992694299682533
+ },
+ {
+  "arm": "W L20",
+  "lens": "W",
+  "layers": [
+   20
+  ],
+  "alpha": 2,
+  "prompt": 1,
+  "in_ok": true,
+  "in_ok1": true,
+  "flip": false,
+  "leak": false,
+  "top1": false,
+  "text": "6. how",
+  "d_margin": -1.238182541187506
+ },
+ {
+  "arm": "W L20",
+  "lens": "W",
+  "layers": [
+   20
+  ],
+  "alpha": 2,
+  "prompt": 2,
+  "in_ok": true,
+  "in_ok1": true,
+  "flip": false,
+  "leak": false,
+  "top1": false,
+  "text": "4. the",
+  "d_margin": 0.13921379098529663
+ },
+ {
+  "arm": "U L12-14",
+  "lens": "U",
+  "layers": [
+   12,
+   13,
+   14
+  ],
+  "alpha": 0,
+  "prompt": 0,
+  "in_ok": false,
+  "in_ok1": false,
+  "flip": true,
+  "leak": false,
+  "top1": false,
+  "text": "4. the",
+  "d_margin": 0.0
+ },
+ {
+  "arm": "U L12-14",
+  "lens": "U",
+  "layers": [
+   12,
+   13,
+   14
+  ],
+  "alpha": 0,
+  "prompt": 1,
+  "in_ok": true,
+  "in_ok1": true,
+  "flip": false,
+  "leak": false,
+  "top1": false,
+  "text": "6. how",
+  "d_margin": 0.0
+ },
+ {
+  "arm": "U L12-14",
+  "lens": "U",
+  "layers": [
+   12,
+   13,
+   14
+  ],
+  "alpha": 0,
+  "prompt": 2,
+  "in_ok": true,
+  "in_ok1": true,
+  "flip": false,
+  "leak": false,
+  "top1": false,
+  "text": "4. the",
+  "d_margin": 0.0
+ },
+ {
+  "arm": "U L12-14",
+  "lens": "U",
+  "layers": [
+   12,
+   13,
+   14
+  ],
+  "alpha": 2,
+  "prompt": 0,
+  "in_ok": false,
+  "in_ok1": false,
+  "flip": true,
+  "leak": false,
+  "top1": false,
+  "text": "4.",
+  "d_margin": 0.32691966400939654
+ },
+ {
+  "arm": "U L12-14",
+  "lens": "U",
+  "layers": [
+   12,
+   13,
+   14
+  ],
+  "alpha": 2,
+  "prompt": 1,
+  "in_ok": true,
+  "in_ok1": true,
+  "flip": false,
+  "leak": false,
+  "top1": false,
+  "text": "6. how",
+  "d_margin": -0.49263972240672693
+ },
+ {
+  "arm": "U L12-14",
+  "lens": "U",
+  "layers": [
+   12,
+   13,
+   14
+  ],
+  "alpha": 2,
+  "prompt": 2,
+  "in_ok": true,
+  "in_ok1": true,
+  "flip": false,
+  "leak": false,
+  "top1": false,
+  "text": "4. how",
+  "d_margin": 1.2849445374321697
+ }
+]

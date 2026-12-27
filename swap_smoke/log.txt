@@ -1,0 +1,17 @@
+clean model correct on 2/3 prompts: ant, sheep
+U L14 swap x 0     flip 0.00  leak 0.00  flip&noleak 0.00  margin shift +0.00
+U L14 swap x 4     flip 0.00  leak 0.00  flip&noleak 0.00  margin shift +0.19
+U L14 add  x 0     flip 0.00  leak 0.00  flip&noleak 0.00  margin shift +0.00
+U L14 add  x 0.3   flip 0.00  leak 0.50  flip&noleak 0.00  margin shift +0.92
+W L20 swap x 0     flip 0.00  leak 0.00  flip&noleak 0.00  margin shift +0.00
+W L20 swap x 4     flip 0.00  leak 0.00  flip&noleak 0.00  margin shift +0.55
+W L20 add  x 0     flip 0.00  leak 0.00  flip&noleak 0.00  margin shift +0.00
+W L20 add  x 0.3   flip 0.50  leak 0.50  flip&noleak 0.50  margin shift +2.18
+paper arm: clean greedy answer correct on 2/3; log-prob criterion set 2
+paper U L14     a 0  flip 0.00  leak 0.00  flip&noleak 0.00  top-1 0.00  margin shift +0.00  | spider: '4. the'
+paper U L14     a 2  flip 0.00  leak 0.00  flip&noleak 0.00  top-1 0.00  margin shift -0.49  | spider: '4. the'
+paper W L20     a 0  flip 0.00  leak 0.00  flip&noleak 0.00  top-1 0.00  margin shift +0.00  | spider: '4. the'
+paper W L20     a 2  flip 0.00  leak 0.00  flip&noleak 0.00  top-1 0.00  margin shift -0.55  | spider: '4. the'
+paper U L12-14  a 0  flip 0.00  leak 0.00  flip&noleak 0.00  top-1 0.00  margin shift +0.00  | spider: '4. the'
+paper U L12-14  a 2  flip 0.00  leak 0.00  flip&noleak 0.00  top-1 0.00  margin shift +0.40  | spider: '4.'
+done
