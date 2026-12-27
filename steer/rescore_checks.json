@@ -1,0 +1,46 @@
+{
+ "14": {
+  "J": {
+   "lexical_wholeword": 0.5833333333333334,
+   "implicit_wholeword": 0.11805555555555555,
+   "implicit_heldout_alpha": 0.041666666666666664
+  },
+  "HJ": {
+   "lexical_wholeword": 0.18055555555555555,
+   "implicit_wholeword": 0.09722222222222222,
+   "implicit_heldout_alpha": 0.006944444444444444
+  },
+  "COV": {
+   "lexical_wholeword": 0.06944444444444445,
+   "implicit_wholeword": 0.05555555555555555,
+   "implicit_heldout_alpha": 0.034722222222222224
+  },
+  "RND": {
+   "lexical_wholeword": 0.006944444444444444,
+   "implicit_wholeword": 0.04861111111111111,
+   "implicit_heldout_alpha": 0.04861111111111111
+  }
+ },
+ "20": {
+  "J": {
+   "lexical_wholeword": 0.7569444444444444,
+   "implicit_wholeword": 0.16666666666666666,
+   "implicit_heldout_alpha": 0.0625
+  },
+  "HJ": {
+   "lexical_wholeword": 0.16666666666666666,
+   "implicit_wholeword": 0.125,
+   "implicit_heldout_alpha": 0.08333333333333333
+  },
+  "COV": {
+   "lexical_wholeword": 0.09722222222222222,
+   "implicit_wholeword": 0.09027777777777778,
+   "implicit_heldout_alpha": 0.05555555555555555
+  },
+  "RND": {
+   "lexical_wholeword": 0.027777777777777776,
+   "implicit_wholeword": 0.06944444444444445,
+   "implicit_heldout_alpha": 0.05555555555555555
+  }
+ }
+}

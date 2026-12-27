@@ -132,6 +132,26 @@ Example, layer 20, "The best thing about my job is that", target *ocean*: J (0.3
 of these amazing creatures"; HJ (0.3) "I can see the ocean. The sea breeze carries salt and sand"; COV (0.5) "I can see
 the ocean horizon distance of 10,500 km". Where all three work they look alike; HJ and COV simply work less often.
 
+**Checks after the run (Astra's), `steer/rescore_checks.json`.**
+
+| | lexical, whole word L14 / L20 | implicit, strength chosen on the other 23 words, L14 / L20 |
+|---|---|---|
+| J | 0.58 / 0.76 | 0.04 / 0.06 |
+| HJ | 0.18 / 0.17 | 0.01 / 0.08 |
+| COV | 0.07 / 0.10 | 0.04 / 0.06 |
+| random | 0.01 / 0.03 | 0.05 / 0.06 |
+
+The registered lexical score matched substrings ("rain" in "train"); whole words lower J but it still wins by 3-4x.
+With the strength chosen out of sample, implicit steering is at chance for every direction. (Under a whole-word
+definition implicit rises to 0.12 / 0.17 for J, because forms like "rains" or "guitarist" then count as the word
+being absent; J leads there too.)
+
+**Two asymmetries (Gemini's).** J and HJ use the same suffix-sum J-lens, so J vs HJ is a clean test of
+multiplying by Sigma. COV uses the same-position covariance, so it also drops the cross-position part. And COV is
+unwhitened: stage 2's whitened regression lens W matched J at 0.88-0.95 in late layers, while COV fails here, so
+gradient-free steering, if it works at all, would need W, not COV. **Steering with W directly was not tested**; it is
+the experiment that would connect the two halves of this repo.
+
 **Reading.** The filter is the better push. Sigma and the covariance pull every word toward the few
 high-variance directions (top-8 coordinates hold 27-34% of an HJ/COV direction against 7-9% for J; words' directions
 share cos 0.35-0.45 against 0.10-0.15 for J), so at equal norm less of the push is word-specific. Haufe's rule is
